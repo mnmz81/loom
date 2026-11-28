@@ -2,14 +2,14 @@
 title: "Claude Code Mods: מה זה mod ומתי להשתמש בו"
 summary: "Mod הוא plugin שקוד ה-JavaScript או TypeScript שלו רץ בתוך Claude Code. איך הוא עובד, מתי לבחור בו במקום hook, skill או MCP, השכבות שהוא רץ בהן והסיכונים. גרסה 2.1.295."
 date: 2026-10-14
-updated: 2026-10-19
+updated: 2026-11-28
 tags: [claude-code]
 series: { key: claude-code-mods, order: 1 }
 ---
 
 ה-hooks שבקובץ ההגדרות מריצים פקודת shell באירוע מסוים, ויכולים לאשר, לחסום או להוסיף הקשר. מאוקטובר 2026 יש דרך שנייה לשנות את Claude Code: **mod**, plugin שפונקציות ה-JavaScript או TypeScript שלו רצות בתוך Claude Code ויכולות לשנות קריאות לכלים, prompts, פקודות ואת מה שמצויר על המסך.
 
-נבדק מול [התיעוד של mods](https://code.claude.com/docs/en/plugins/mods/overview) על Claude Code 2.1.295. ה-API עדיין משתנה בין גרסאות. את ה-mod הראשון כותבים ב[פוסט הבא](he/posts/claude-code-mods-first-mod/).
+נבדק מול [התיעוד של mods](https://code.claude.com/docs/en/plugins/mods/overview) על Claude Code 2.1.295. ה-API עדיין משתנה בין גרסאות. את ה-mod הראשון כותבים ב[פוסט הבא](he/posts/claude-code-mods-first-mod/). ל-hooks שבהגדרות, ל-skills ול-MCP יש פוסט לכל אחד ב[סדרת Claude Code](he/posts/claude-code-extensions-map/).
 
 ## מה זה mod
 
