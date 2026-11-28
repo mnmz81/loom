@@ -1,0 +1,7 @@
+title:
+  he: "Claude Code"
+  en: "Claude Code"
+description:
+  he: Claude Code מהיסוד ועד אוטומציה, פוסט קצר לכל נושא. איך הוא עובד, פקודות וקיצורים, זיכרון והקשר, הרשאות, skills, MCP, hooks, plugins, סוכנים במקביל ו-CI. כל פרט נבדק מול התיעוד הרשמי.
+  en: Claude Code from the basics to automation, one short post per topic. How it works, commands and shortcuts, memory and context, permissions, skills, MCP, hooks, plugins, parallel agents and CI. Every detail checked against the official docs.
+order: 12
