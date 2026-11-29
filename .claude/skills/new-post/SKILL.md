@@ -67,7 +67,7 @@ Check the length: `python3 scripts/reading-time.py <slug>` â€” both languages â‰
 ## 7. Commit
 
 - One commit per post (or per batch of series posts): `content: <series> post <n> - <topic> (en + he)`.
-- Commit and push to `main` (deploys the site). `./scripts/publish-posts.sh "<message>" <slug>... [-- <extra paths>]` runs the tests and build, commits, pushes and waits for the Deploy run.
+- `main` accepts changes only through a PR, and merging it deploys the site. `./scripts/publish-posts.sh "<message>" <slug>... [-- <extra paths>]` runs the tests and build, commits on a new branch, opens a PR (title `feat(content): ...`; the pr-title check rejects `content:`), waits for its checks, waits for the author to merge it (`gh pr merge <n> --squash --admin --delete-branch`), then syncs `main` and waits for the Deploy run.
 
 ## 8. Notion copy (do it, don't hand it to the user)
 
