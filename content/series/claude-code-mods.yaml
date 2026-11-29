@@ -1,7 +1,10 @@
 title:
-  he: "Claude Code Mods"
-  en: "Claude Code mods"
+  he: "Claude Code: Mods"
+  en: "Claude Code: mods"
 description:
   he: לשנות את Claude Code מבפנים. מה זה mod ומתי הוא שווה את זה, ואיך כותבים, בודקים ומריצים mod ראשון.
   en: Changing Claude Code from the inside. What a mod is and when it is worth it, and how to write, check and run a first one.
-order: 11
+order: 12
+track:
+  he: Claude Code
+  en: Claude Code
