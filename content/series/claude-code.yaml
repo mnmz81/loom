@@ -1,7 +1,10 @@
 title:
-  he: "Claude Code"
-  en: "Claude Code"
+  he: "Claude Code: מהיסוד ועד אוטומציה"
+  en: "Claude Code: from the basics to automation"
 description:
-  he: Claude Code מהיסוד ועד אוטומציה, פוסט קצר לכל נושא. איך הוא עובד, פקודות וקיצורים, זיכרון והקשר, הרשאות, skills, MCP, hooks, plugins, סוכנים במקביל ו-CI. כל פרט נבדק מול התיעוד הרשמי.
-  en: Claude Code from the basics to automation, one short post per topic. How it works, commands and shortcuts, memory and context, permissions, skills, MCP, hooks, plugins, parallel agents and CI. Every detail checked against the official docs.
-order: 12
+  he: "פוסט קצר לכל נושא: איך הוא עובד, פקודות וקיצורים, זיכרון והקשר, הרשאות, skills, MCP, hooks, plugins, סוכנים במקביל ו-CI. כל פרט נבדק מול התיעוד הרשמי."
+  en: "One short post per topic: how it works, commands and shortcuts, memory and context, permissions, skills, MCP, hooks, plugins, parallel agents and CI. Every detail checked against the official docs."
+order: 11
+track:
+  he: Claude Code
+  en: Claude Code
