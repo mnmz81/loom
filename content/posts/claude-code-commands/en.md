@@ -2,11 +2,11 @@
 title: "Claude Code slash commands: my cheat sheet, rechecked"
 summary: "The Claude Code slash commands worth knowing, grouped by what you're doing. Checked against the official docs for v2.1.294."
 date: 2026-10-08
-updated: 2026-10-19
+updated: 2026-11-28
 tags: [claude-code, cli, cheatsheet]
 ---
 
-My Notion list of Claude Code commands, checked line by line against the official docs for v2.1.294.
+My Notion list of Claude Code commands, checked line by line against the official docs for v2.1.294. Each feature behind these commands is explained in the [Claude Code series](en/posts/claude-code-how-it-works/).
 
 ## If you only learn six
 

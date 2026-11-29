@@ -2,14 +2,14 @@
 title: "Claude Code mods: what they are and when to use one"
 summary: "A mod is a plugin whose JavaScript or TypeScript runs inside Claude Code. How it works, when to pick it over a hook, skill or MCP server, the layers it runs in, and its risks. Version 2.1.295."
 date: 2026-10-14
-updated: 2026-10-19
+updated: 2026-11-28
 tags: [claude-code]
 series: { key: claude-code-mods, order: 1 }
 ---
 
 Settings hooks run a shell command on an event and can allow, block or add context. Since October 2026 there is a second way to change Claude Code: the **mod**, a plugin whose JavaScript or TypeScript functions run inside Claude Code and can change tool calls, prompts, commands and what is drawn on screen.
 
-Checked against the [official mods docs](https://code.claude.com/docs/en/plugins/mods/overview) on Claude Code 2.1.295. The API still changes between releases. Writing one is the [next post](en/posts/claude-code-mods-first-mod/).
+Checked against the [official mods docs](https://code.claude.com/docs/en/plugins/mods/overview) on Claude Code 2.1.295. The API still changes between releases. Writing one is the [next post](en/posts/claude-code-mods-first-mod/). Hooks in settings, skills and MCP each have a post in the [Claude Code series](en/posts/claude-code-extensions-map/).
 
 ## What a mod is
 
