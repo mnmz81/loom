@@ -61,7 +61,7 @@ describe('SiteFooter', () => {
     expect(el.querySelector('nav')?.getAttribute('aria-label')).toBe('Sections');
     expect(
       [...el.querySelectorAll('.site-footer__section')].map((a) => a.getAttribute('href')),
-    ).toEqual(['/en/posts', '/en/series', '/en/certificates', '/en/search']);
+    ).toEqual(['/en/posts', '/en/articles', '/en/series', '/en/certificates', '/en/search']);
     TestBed.inject(LocaleService).setLang('he');
   });
 });

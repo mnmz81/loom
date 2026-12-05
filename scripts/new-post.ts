@@ -1,8 +1,9 @@
-// Creates content/<posts|notes>/<slug>/{he,en}.md with matching shared facts, as drafts.
-// Usage: npm run new-post -- <slug> --tags python [--series python] [--date 2026-10-12] [--note]
+// Creates content/<posts|articles|notes>/<slug>/{he,en}.md with matching shared facts, as drafts.
+// Usage: npm run new-post -- <slug> --tags python [--series python] [--date 2026-10-12] [--note | --article]
 //   --series  joins the series with the next free order (posts only)
 //   --date    defaults to today (local time)
 //   --note    creates a note instead of a post
+//   --article creates an article (theory, news, new technology; has a summary, no series)
 import { parseArgs } from 'node:util';
 import { scaffoldEntry } from './content/scaffold';
 
@@ -18,18 +19,19 @@ const { values, positionals } = parseArgs({
     series: { type: 'string' },
     date: { type: 'string' },
     note: { type: 'boolean', default: false },
+    article: { type: 'boolean', default: false },
   },
 });
 
 if (positionals.length !== 1) {
-  console.error('Usage: npm run new-post -- <slug> --tags a,b [--series key] [--date YYYY-MM-DD] [--note]');
+  console.error('Usage: npm run new-post -- <slug> --tags a,b [--series key] [--date YYYY-MM-DD] [--note | --article]');
   process.exit(1);
 }
 
 try {
   const result = scaffoldEntry({
     contentDir: process.env['CONTENT_DIR'] ?? 'content',
-    type: values.note ? 'note' : 'post',
+    type: values.note ? 'note' : values.article ? 'article' : 'post',
     slug: positionals[0],
     tags: values.tags.split(',').map((t) => t.trim()).filter(Boolean),
     date: values.date ?? today(),

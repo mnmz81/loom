@@ -13,7 +13,7 @@ Builds a draft from a request created by `npm run ingest -- --topic|--url|--file
 - Never commit, push or open a PR from this skill. The draft stays in the working tree for review.
 
 ## 1. Read the request
-Read `request.json` (and `input.txt` for text). For a `url` request, fetch that page; for a `topic`, start from a search. Decide the post's slug, tags (existing ones in `content/tags.yaml`) and series, and say them in one line.
+Read `request.json` (and `input.txt` for text). For a `url` request, fetch that page; for a `topic`, start from a search. Decide whether it is an **article** (theory, news, new technology: the default for ingested material) or a **post** (teaches a skill step by step), then the slug, tags (existing ones in `content/tags.yaml`) and series, and say them in one line.
 
 ## 2. Research and cross-check
 - Prefer primary sources: official docs, release notes, the project's repo, the paper or announcement. Use news outlets only to find primary sources.
@@ -23,7 +23,7 @@ Read `request.json` (and `input.txt` for text). For a `url` request, fetch that 
 - Never copy text from sources. Paraphrase; quote only short snippets with the source named.
 
 ## 3. Write the draft
-Follow `.claude/skills/new-post/SKILL.md` steps 1, 3, 4, 5: scaffold with `npm run new-post` (drafts, `draft: true` in both languages), Hebrew then English with the same facts and structure, official links inline, 6 minutes max per language, no padding. **Keep `draft: true`** in both files.
+Follow `.claude/skills/new-post/SKILL.md` steps 1, 3, 4, 5: scaffold with `npm run new-post -- <slug> --tags ... --article` (omit `--article` for a post) (drafts, `draft: true` in both languages), Hebrew then English with the same facts and structure, official links inline, 6 minutes max per language, no padding. **Keep `draft: true`** in both files.
 
 ## 4. Verify
 `./scripts/with-node.sh npx tsx scripts/check-content.ts` and `python3 scripts/reading-time.py <slug>`. Fix the content, not the validation.

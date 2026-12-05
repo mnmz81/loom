@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import type { EntryMeta, LangIndex, SeriesIndex } from '../../core/content.models';
+import type { EntryMeta, EntryType, LangIndex, SeriesIndex } from '../../core/content.models';
 import type { DictKey } from '../../core/i18n/i18n.types';
 import { LocaleService } from '../../core/i18n/locale.service';
 import { PATHS } from '../../core/routes.const';
@@ -12,6 +12,7 @@ import { allLangPaths } from '../seo-helpers';
 
 const LATEST_POSTS = 5;
 const LATEST_NOTES = 5;
+const LATEST_ARTICLES = 5;
 
 /** Newest entries, at most one per series (a post outside a series counts as its own), so one busy series does not fill the list. */
 export function latestPerSeries(entries: readonly EntryMeta[], max: number): EntryMeta[] {
@@ -49,14 +50,18 @@ export class HomePage {
   );
   /** Totals shown in the hero; a kind with nothing in it is left out. */
   protected readonly stats = computed(() => {
-    const count = (type: 'post' | 'note') => this.index().entries.filter((e) => e.type === type).length;
+    const count = (type: EntryType) => this.index().entries.filter((e) => e.type === type).length;
     const all: { key: DictKey; count: number }[] = [
       { key: 'nav.posts', count: count('post') },
+      { key: 'nav.articles', count: count('article') },
       { key: 'nav.series', count: this.series().length },
       { key: 'nav.notes', count: count('note') },
     ];
     return all.filter((s) => s.count > 0);
   });
+  protected readonly articles = computed(() =>
+    this.index().entries.filter((e) => e.type === 'article').slice(0, LATEST_ARTICLES),
+  );
   protected readonly notes = computed(() =>
     this.index().entries.filter((e) => e.type === 'note').slice(0, LATEST_NOTES),
   );

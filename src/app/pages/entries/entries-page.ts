@@ -3,7 +3,8 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, nu
 import { RouterLink } from '@angular/router';
 import type { EntryType, LangIndex } from '../../core/content.models';
 import { LocaleService } from '../../core/i18n/locale.service';
-import { PATHS } from '../../core/routes.const';
+import type { DictKey } from '../../core/i18n/i18n.types';
+import { PATHS, listPath } from '../../core/routes.const';
 import { SeoService } from '../../core/seo.service';
 import { EntryList } from '../../shared/entry-list/entry-list';
 import { pageItems, pageTotal } from '../pagination';
@@ -11,12 +12,18 @@ import { allLangPaths } from '../seo-helpers';
 
 const TOP_TAGS = 10;
 
+const LIST_TEXT: Record<EntryType, { title: DictKey; latest: DictKey }> = {
+  post: { title: 'nav.posts', latest: 'list.latestPosts' },
+  article: { title: 'nav.articles', latest: 'list.latestArticles' },
+  note: { title: 'nav.notes', latest: 'list.latestNotes' },
+};
+
 import { AccordionItem } from '@mushilu-san/ui/data-display';
 import { Pagination } from '@mushilu-san/ui/navigation';
 import { Chip } from '@mushilu-san/ui/primitives';
 
 /**
- * `/:lang/posts`, `/:lang/notes` and their `/page/:page` pages — one page of entries of one type
+ * `/:lang/posts`, `/:lang/articles`, `/:lang/notes` and their `/page/:page` pages — one page of entries of one type
  * (route `data: { type }`, `page` from `listPageResolver`).
  */
 @Component({
@@ -34,7 +41,7 @@ export class EntriesPage {
   readonly page = input(1, { transform: numberAttribute });
 
   protected readonly locale = inject(LocaleService);
-  protected readonly title = computed(() => this.locale.t(this.type() === 'post' ? 'nav.posts' : 'nav.notes'));
+  protected readonly title = computed(() => this.locale.t(LIST_TEXT[this.type()].title));
   protected readonly entries = computed(() => this.index().entries.filter((e) => e.type === this.type()));
   protected readonly pageEntries = computed(() => pageItems(this.entries(), this.page()));
   protected readonly pageCount = computed(() => pageTotal(this.entries().length));
@@ -50,20 +57,19 @@ export class EntriesPage {
 
   /** Real hrefs for the pager, so they include `<base href>`. */
   protected readonly pageHref = (page: number): string =>
-    this.location.prepareExternalUrl((this.type() === 'post' ? PATHS.posts : PATHS.notes)(this.locale.lang(), page));
+    this.location.prepareExternalUrl(listPath(this.type())(this.locale.lang(), page));
   protected readonly pageLabel = (n: number): string => this.locale.t('pager.page', { n });
 
   constructor() {
     const seo = inject(SeoService);
     effect(() => {
       const lang = this.locale.lang();
-      const post = this.type() === 'post';
       const page = this.page();
-      const paths = post ? PATHS.posts : PATHS.notes;
+      const paths = listPath(this.type());
       seo.set({
         lang,
         title: page > 1 ? this.locale.t('pager.title', { title: this.title(), n: page }) : this.title(),
-        description: this.locale.t(post ? 'list.latestPosts' : 'list.latestNotes'),
+        description: this.locale.t(LIST_TEXT[this.type()].latest),
         path: paths(lang, page),
         alternates: allLangPaths((l) => paths(l, page)),
       });

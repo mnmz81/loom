@@ -32,6 +32,9 @@ Always prefix commands with `./scripts/with-node.sh` (system Node is 20):
 ## Writing a new post
 Use the project skill **`new-post`** (`.claude/skills/new-post/SKILL.md`) for every new post or substantial edit: scaffold (`npm run new-post`), check the official docs, both languages, images, tags, cross-links, verify, commit, Notion copy. The build rejects he/en pairs whose shared facts or body structure differ.
 
+### Posts vs articles
+Posts (`content/posts`) teach a skill step by step. Articles (`content/articles`, tab "Articles & news") explain theory or report news and new technologies; scaffold with `npm run new-post -- <slug> --tags ... --article`. Articles have a summary and no series.
+
 ### Article from a topic, URL or text
 `npm run ingest -- --topic "..." | --url https://... | --file notes.txt` saves a private request (`~/.loom-review/ingest/`), then run the project skill **`ingest-article`** (`.claude/skills/ingest-article/SKILL.md`): researched, cross-checked he/en **draft**, never committed until approved in `npm run review`.
 

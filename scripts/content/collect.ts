@@ -1,4 +1,4 @@
-// Reads content/{posts,notes}/<slug>/{he,en}.md, content/series/*.yaml, content/tags.yaml and content/certificates.yaml,
+// Reads content/{posts,articles,notes}/<slug>/{he,en}.md, content/series/*.yaml, content/tags.yaml and content/certificates.yaml,
 // validates them per docs/contracts/content-format.md and writes the JSON described in
 // src/app/core/content.models.ts. All validation errors are collected and thrown together.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -22,7 +22,7 @@ import {
 } from '../../src/app/core/content.models';
 import { createRenderer, readingMinutes, type RenderedMarkdown } from './markdown';
 import { bodyShape, shapeDiff } from './parity';
-import { certificatesFile, type CertificatesFile, formatZodError, isKebab, noteFrontmatter, postFrontmatter, type SeriesFile, seriesFile, type TagsFile, tagsFile } from './schema';
+import { certificatesFile, type CertificatesFile, articleFrontmatter, formatZodError, isKebab, noteFrontmatter, postFrontmatter, type SeriesFile, seriesFile, type TagsFile, tagsFile } from './schema';
 
 export interface BuildOptions {
   contentDir: string;
@@ -41,7 +41,7 @@ export interface BuildResult {
   certificates: CertificateIndex;
 }
 
-/** Normalized frontmatter of a post or a note (notes never have summary/cover/series). */
+/** Normalized frontmatter of a post, article or note (notes never have summary/cover; only posts have a series). */
 interface Frontmatter {
   title: string;
   summary?: string;
@@ -76,6 +76,7 @@ interface Item {
   series?: SeriesRef;
 }
 
+const FRONTMATTER = { post: postFrontmatter, article: articleFrontmatter, note: noteFrontmatter } as const;
 const ENTRY_FILES: Record<string, Lang> = { 'he.md': 'he', 'en.md': 'en' };
 const SHARED_FACTS = ['date', 'tags', 'series', 'cover'] as const;
 
@@ -155,7 +156,7 @@ function loadSeries(contentDir: string, errors: string[]): Map<string, SeriesFil
 function parseSource(type: EntryType, file: string, errors: string[]): Source | undefined {
   try {
     const { data, content } = matter(readFileSync(file, 'utf8'));
-    const parsed = (type === 'post' ? postFrontmatter : noteFrontmatter).safeParse(data);
+    const parsed = FRONTMATTER[type].safeParse(data);
     if (parsed.success) return { file, fm: parsed.data, body: content };
     errors.push(`${file}: ${formatZodError(parsed.error)}`);
   } catch (error) {
@@ -166,7 +167,7 @@ function parseSource(type: EntryType, file: string, errors: string[]): Source | 
 
 function loadEntries(contentDir: string, errors: string[]): RawEntry[] {
   const entries: RawEntry[] = [];
-  for (const type of ['post', 'note'] as const) {
+  for (const type of ['post', 'article', 'note'] as const) {
     const root = join(contentDir, TYPE_SEGMENT[type]);
     for (const slug of list(root)) {
       const dir = join(root, slug);
@@ -376,7 +377,7 @@ export async function buildContent({ contentDir, outDir, includeDrafts, now = ()
   // Write: clean previous output first so removed entries/translations disappear.
   for (const lang of LANGS) {
     rmSync(join(outDir, lang), { recursive: true, force: true });
-    for (const type of ['post', 'note'] as const) mkdirSync(join(outDir, lang, TYPE_SEGMENT[type]), { recursive: true });
+    for (const type of ['post', 'article', 'note'] as const) mkdirSync(join(outDir, lang, TYPE_SEGMENT[type]), { recursive: true });
     writeFileSync(join(outDir, lang, 'index.json'), JSON.stringify(indexes[lang], null, 2));
   }
   for (const entry of entries) {

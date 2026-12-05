@@ -14,7 +14,7 @@ export interface Review {
 export type State = Record<string, Review>;
 
 export const MAX_NOTE = 2000;
-export const KEY = /^(post|note)\/[a-z0-9]+(-[a-z0-9]+)*$/;
+export const KEY = /^(post|article|note)\/[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const REPO_ROOT = resolve(import.meta.dirname, '..', '..');
 

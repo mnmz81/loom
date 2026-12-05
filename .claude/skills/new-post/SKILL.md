@@ -11,7 +11,7 @@ Run every command with `./scripts/with-node.sh` (system Node is 20).
 ## 1. Scaffold
 
 ```bash
-./scripts/with-node.sh npm run new-post -- <slug> --tags <tag1,tag2> [--series <key>] [--note]
+./scripts/with-node.sh npm run new-post -- <slug> --tags <tag1,tag2> [--series <key>] [--note | --article]
 ```
 
 - Creates `content/posts/<slug>/he.md` + `en.md` as **drafts** with identical `date`, `tags`, `series` (next free order is computed).

@@ -24,6 +24,7 @@ export class SiteFooter {
     const lang = this.locale.lang();
     return [
       { key: 'nav.posts', path: PATHS.posts(lang) },
+      { key: 'nav.articles', path: PATHS.articles(lang) },
       { key: 'nav.series', path: PATHS.seriesList(lang) },
       { key: 'nav.certificates', path: PATHS.certificates(lang) },
       { key: 'nav.search', path: PATHS.search(lang) },

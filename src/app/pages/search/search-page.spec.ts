@@ -64,7 +64,7 @@ describe('SearchPage', () => {
     expect(el.querySelector('form')?.getAttribute('role')).toBe('search');
     expect(el.querySelector('label[for="search-input"]')?.textContent?.trim()).toBe('Search the site');
     expect(el.querySelector('#search-input')?.getAttribute('placeholder')).toBe('Search posts and notes…');
-    expect([...el.querySelectorAll('#search-type option')].map((o) => o.textContent?.trim())).toEqual(['All', 'Post', 'Note']);
+    expect([...el.querySelectorAll('#search-type option')].map((o) => o.textContent?.trim())).toEqual(['All', 'Post', 'Article', 'Note']);
     expect(el.querySelectorAll('#search-tag option').length).toBe(7);
     expect(el.querySelector('.search__hint')?.textContent?.trim()).toBe('Type to search posts and notes.');
     expect(status(el)).toBe('');

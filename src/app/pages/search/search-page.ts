@@ -75,6 +75,7 @@ export class SearchPage {
   protected readonly tagLabels = computed(() => Object.fromEntries(this.index().tags.map((t) => [t.tag, t.label])));
   protected readonly typeOptions = computed<{ value: EntryType; label: string }[]>(() => [
     { value: 'post', label: this.locale.t('type.post') },
+    { value: 'article', label: this.locale.t('type.article') },
     { value: 'note', label: this.locale.t('type.note') },
   ]);
 

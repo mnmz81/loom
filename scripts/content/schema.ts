@@ -34,6 +34,20 @@ export const postFrontmatter = z
   .strict()
   .refine(updatedNotBeforeDate, updatedIssue);
 
+/** Article: a post without a series (theory, news, new technology). */
+export const articleFrontmatter = z
+  .object({
+    title: z.string().min(1),
+    summary: z.string().min(1).max(200),
+    date: dateField,
+    updated: dateField.optional(),
+    tags,
+    draft: z.boolean().default(false),
+    cover: z.string().startsWith('/images/').optional(),
+  })
+  .strict()
+  .refine(updatedNotBeforeDate, updatedIssue);
+
 export const noteFrontmatter = z
   .object({
     title: z.string().min(1),
@@ -85,6 +99,7 @@ export const certificatesFile = z.preprocess(
 );
 
 export type PostFrontmatter = z.infer<typeof postFrontmatter>;
+export type ArticleFrontmatter = z.infer<typeof articleFrontmatter>;
 export type NoteFrontmatter = z.infer<typeof noteFrontmatter>;
 export type SeriesFile = z.infer<typeof seriesFile>;
 export type TagsFile = z.infer<typeof tagsFile>;

@@ -119,6 +119,27 @@ describe('buildContent — output', () => {
     ]);
   });
 
+  it('builds an article into articles/, with a summary and no series', async () => {
+    const dirs = makeContent({
+      'articles/news/he.md': post('חדשות', '2026-02-01', ['ai']),
+      'articles/news/en.md': post('News', '2026-02-01', ['ai']),
+    });
+    await build(dirs);
+    const e = entry(dirs.outDir, 'en', 'article', 'news');
+    expect(e).toMatchObject({ type: 'article', slug: 'news', summary: 'News summary' });
+    expect(index(dirs.outDir, 'en').entries.map((x) => x.type)).toEqual(['article']);
+  });
+
+  it('rejects a series on an article and a slug shared with a post', async () => {
+    const dirs = makeContent({
+      'series/s.yaml': series('ס', 'S'),
+      'articles/a/en.md': post('A', '2026-02-01', ['ai'], { series: { key: 's', order: 1 } }),
+      'posts/b/en.md': post('B', '2026-02-01', ['ai']),
+      'articles/b/en.md': post('B2', '2026-02-01', ['ai']),
+    });
+    await expect(build(dirs)).rejects.toThrow(/Unrecognized key|slug "b" is used by both/);
+  });
+
   it('writes entry JSON only for the languages an entry exists in', async () => {
     const dirs = makeContent({
       'posts/both/he.md': post('שניהם', '2026-01-01', ['ai']),

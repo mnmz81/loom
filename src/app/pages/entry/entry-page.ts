@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { LANGS, type Entry, type LangIndex } from '../../core/content.models';
 import { LocaleService } from '../../core/i18n/locale.service';
-import { PATHS } from '../../core/routes.const';
+import { PATHS, listPath } from '../../core/routes.const';
 import { SeoService } from '../../core/seo.service';
 import { SITE, pageUrl } from '../../core/site.config';
 import { ArticleBody } from '../../shared/article-body/article-body';
@@ -79,7 +79,7 @@ export class EntryPage {
       const position = this.index().entries.filter((e) => e.type === entry.type).findIndex((e) => e.slug === entry.slug);
       ownAlternate = entry.availableLangs.includes(otherLang)
         ? PATHS.entry(otherLang, entry.type, entry.slug)
-        : (entry.type === 'post' ? PATHS.posts : PATHS.notes)(otherLang, pageOf(position));
+        : listPath(entry.type)(otherLang, pageOf(position));
       locale.alternateUrl.set(ownAlternate);
 
       const alternates = Object.fromEntries(

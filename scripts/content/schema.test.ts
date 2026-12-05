@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatZodError, isKebab, noteFrontmatter, postFrontmatter, seriesFile, tagsFile } from './schema';
+import { articleFrontmatter, formatZodError, isKebab, noteFrontmatter, postFrontmatter, seriesFile, tagsFile } from './schema';
 
 describe('postFrontmatter', () => {
   const valid = { title: 'T', summary: 'S', date: '2026-08-30', tags: ['angular'] };
@@ -167,5 +167,19 @@ describe('formatZodError', () => {
     expect(message).toMatch(/date: /);
     expect(message).toMatch(/tags: /);
     expect(message).not.toContain('\n');
+  });
+});
+
+describe('articleFrontmatter', () => {
+  const valid = { title: 'T', summary: 'S', date: '2026-08-30', tags: ['ai'] };
+
+  it('accepts a summary and an optional cover, defaults draft to false', () => {
+    expect(articleFrontmatter.parse(valid)).toEqual({ ...valid, draft: false });
+    expect(articleFrontmatter.parse({ ...valid, cover: '/images/a.png' })).toMatchObject({ cover: '/images/a.png' });
+  });
+
+  it('requires a summary and rejects series', () => {
+    expect(() => articleFrontmatter.parse({ ...valid, summary: undefined })).toThrow();
+    expect(() => articleFrontmatter.parse({ ...valid, series: { key: 'a', order: 1 } })).toThrow();
   });
 });

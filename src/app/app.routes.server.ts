@@ -24,6 +24,16 @@ export const serverRoutes: ServerRoute[] = [
     getPrerenderParams: async () => listPageParams(readIndexes(), 'note'),
   },
   {
+    path: ':lang/articles/page/:page',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => listPageParams(readIndexes(), 'article'),
+  },
+  {
+    path: ':lang/articles/:slug',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => entryParams(readIndexes(), 'article'),
+  },
+  {
     path: ':lang/posts/:slug',
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => entryParams(readIndexes(), 'post'),
@@ -44,7 +54,7 @@ export const serverRoutes: ServerRoute[] = [
     getPrerenderParams: async () => tagParams(readIndexes()),
   },
   // Pages that only need `:lang` filled in.
-  ...['', 'posts', 'notes', 'series', 'certificates', 'search', 'accessibility'].map(
+  ...['', 'posts', 'articles', 'notes', 'series', 'certificates', 'search', 'accessibility'].map(
     (section): ServerRoute => ({
       path: section ? `:lang/${section}` : ':lang',
       renderMode: RenderMode.Prerender,

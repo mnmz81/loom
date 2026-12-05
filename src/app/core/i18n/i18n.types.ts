@@ -4,6 +4,7 @@ export interface Dict {
   'site.skipToContent': string;
   'nav.home': string;
   'nav.posts': string;
+  'nav.articles': string;
   'nav.notes': string;
   'nav.series': string;
   'nav.certificates': string;
@@ -18,6 +19,7 @@ export interface Dict {
   'theme.toLight': string;
   'theme.toDark': string;
   'type.post': string;
+  'type.article': string;
   'type.note': string;
   'entry.readingMinutes': string; // {n}
   'entry.updated': string;        // {date}
@@ -35,9 +37,11 @@ export interface Dict {
   'certificates.verify': string;  // link to the issuer's verify page
   'list.empty': string;
   'list.latestPosts': string;
+  'list.latestArticles': string;
   'list.latestNotes': string;
   'list.all': string;
   'list.allPosts': string;         // section link on home, ends with a reading-direction arrow
+  'list.allArticles': string;
   'list.allNotes': string;
   'list.allSeries': string;
   'list.moreTags': string;         // {n} — <summary> of the collapsed tag filter
