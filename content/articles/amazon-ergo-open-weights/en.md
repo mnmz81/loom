@@ -3,7 +3,6 @@ title: "Amazon Ergo: an open-weights model for coding agents"
 summary: "Amazon's first open-weights model: 1.1T parameters, 55B active, text only, $1/$3 per million tokens. What is confirmed, and what is Amazon's own claim."
 date: 2026-12-05
 tags: [ai, llm, aws]
-draft: true
 ---
 
 Amazon unveiled **Ergo** on December 1, 2026 at AWS re:Invent ([GeekWire](https://geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system)). It is aimed at software engineering and agent workflows, and it is Amazon's first open-weights model ([Amazon](https://www.aboutamazon.com/md/amazon-ergo)).

@@ -3,7 +3,6 @@ title: "Gemini Nano 4: Google's on-device model, built on Gemma 4"
 summary: "Previewed in April on top of Gemma 4, shipped in August on seven phones. What it is, who can run it, and which numbers are about Gemma, not Nano."
 date: 2026-12-05
 tags: [ai, llm, android]
-draft: true
 ---
 
 **Gemini Nano** is the model Google runs on the phone itself, through Android's AICore. Nano 4 was previewed on April 2, 2026 together with Gemma 4 ([Android Developers Blog](https://developer.android.com/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview), [9to5Google](https://9to5google.com/2026/04/02/gemini-nano-4/)).

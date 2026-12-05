@@ -3,7 +3,6 @@ title: "Amazon Ergo: מודל open-weights לסוכני קוד"
 summary: "המודל הפתוח הראשון של אמזון: 1.1 טריליון פרמטרים, 55 מיליארד פעילים, טקסט בלבד, $1/$3 למיליון טוקנים. מה מאושר ומה טענה של אמזון עצמה."
 date: 2026-12-05
 tags: [ai, llm, aws]
-draft: true
 ---
 
 אמזון חשפה את **Ergo** ב-1 בדצמבר 2026 בכנס AWS re:Invent ([GeekWire](https://geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system)). המודל מיועד להנדסת תוכנה ולעבודת סוכנים, והוא המודל הראשון של אמזון עם משקולות פתוחות ([אמזון](https://www.aboutamazon.com/md/amazon-ergo)).
