@@ -11,14 +11,14 @@ draft: true
 ## מה זה
 
 - גוגל מכנה את Gemma 4 "היסוד לדור הבא של Gemini Nano": קוד שנכתב ל-Gemma 4 אמור לעבוד בלי שינוי על מכשירי Nano 4 (שני המקורות).
-- בתצוגה המקדימה הוכרזו שתי גרסאות: **Fast**, על בסיס Gemma 4 E2B ומיועדת למהירות, ו-**Full**, על בסיס E4B לחשיבה חזקה יותר. לפי גוגל E2B מהיר פי 3 מ-E4B (בלוג המפתחים של אנדרואיד, 9to5Google). מספר הפרמטרים וגודל ההורדה לא פורסמו.
+- בתצוגה המקדימה הוכרזו שתי גרסאות: **Fast**, על בסיס Gemma 4 E2B ומיועדת למהירות, ו-**Full**, על בסיס E4B לחשיבה חזקה יותר. לפי גוגל E2B מהיר פי 3 מ-E4B (בלוג המפתחים של אנדרואיד, 9to5Google). השמות Fast ו-Full מופיעים רק ב-9to5Google; בדף ML Kit של גוגל הם לא מוזכרים. מספר הפרמטרים וגודל ההורדה לא פורסמו.
 - המודל מבין טקסט, תמונות ואודיו, ביותר מ-140 שפות (שני המקורות).
 - מפתחים משתמשים ב-ML Kit Prompt API. קריאה לכלים, פלט מובנה, הנחיות מערכת ומצב חשיבה הובטחו במהלך התצוגה המקדימה (שני המקורות).
 
 ## מי יכול להריץ
 
-- מכשירי Nano 4 הראשונים הם Pixel 11, 11 Pro, 11 Pro XL ו-11 Pro Fold, וכן Galaxy Z Flip8, Z Fold8 ו-Z Fold8 Ultra. [Android Authority](https://androidauthority.com/gemini-nano-4-supported-devices-3704226) מדווח שגוגל אומרת עכשיו ש-Nano 4 נתמך רק בשבעת הטלפונים האלה, ו-[9to5Google](https://9to5google.com/2026/08/27/gemini-intelligence-nano-4/) מפרט את אותם מכשירים.
-- Gemini Intelligence דורש 12 GB זיכרון ומעלה ושבב מוסמך (שני המאמרים). ב-Pixel 10 וב-Galaxy S26 יש Nano v3 ולא Nano 4.
+- מכשירי Nano 4 הראשונים היו Pixel 11, 11 Pro, 11 Pro XL ו-11 Pro Fold, וכן Galaxy Z Flip8, Z Fold8 ו-Z Fold8 Ultra. באוגוסט [Android Authority](https://androidauthority.com/gemini-nano-4-supported-devices-3704226) דיווח שגוגל אמרה ש-Nano 4 נתמך רק בשבעת הטלפונים האלה, ו-[9to5Google](https://9to5google.com/2026/08/27/gemini-intelligence-nano-4/) פירט את אותם מכשירים. [טבלת המכשירים של ML Kit GenAI](https://developers.google.com/ml-kit/genai) מפרטת כיום הרבה יותר מכשירים תחת Gemini Nano 4, כולל Pixel 10 ו-Galaxy S25 ו-S26, ולכן כדאי לבדוק בה את הטלפון שלכם.
+- Gemini Intelligence דורש 12 GB זיכרון ומעלה ושבב מוסמך (שני המאמרים). לפי גוגל הזמינות תלויה גם בזיכרון, בגרסת המערכת ובעדכוני AICore (דף ML Kit).
 - חלק מהיכולות כרגע רק ב-Pixel: במתקפלים של סמסונג Nano 4 רץ בלי Rambler ובלי Create My Widget (Android Authority).
 
 ## מה לא לערבב
