@@ -97,6 +97,7 @@ describe('sitemapPages', () => {
     expect(sitemapPages(enIndex, seriesIndex)).toEqual([
       { he: '/he', en: '/en' },
       { he: '/he/posts', en: '/en/posts' },
+      { he: '/he/articles', en: '/en/articles' },
       { he: '/he/notes', en: '/en/notes' },
       { he: '/he/series', en: '/en/series' },
       { he: '/he/certificates', en: '/en/certificates' },
@@ -121,7 +122,7 @@ describe('buildSitemap', () => {
   });
 
   it('writes one <url> per page and language with absolute trailing-slash URLs', () => {
-    expect(xml.match(/<url>/g)).toHaveLength(2 * 11 + 2);
+    expect(xml.match(/<url>/g)).toHaveLength(2 * 12 + 2);
     expect(xml).toContain('<loc>https://example.dev/nb/he/</loc>');
     expect(xml).toContain('<loc>https://example.dev/nb/en/posts/both/</loc>');
     expect(xml).toContain('<loc>https://example.dev/nb/he/posts/he-only/</loc>');
@@ -136,6 +137,6 @@ describe('buildSitemap', () => {
     expect(enBoth).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://example.dev/nb/he/posts/both/"/>');
     const heOnly = urls.find((u) => u.includes('he-only'))!;
     expect(heOnly).not.toContain('xhtml:link');
-    expect(urls.filter((u) => u.includes('xhtml:link'))).toHaveLength(22);
+    expect(urls.filter((u) => u.includes('xhtml:link'))).toHaveLength(24);
   });
 });

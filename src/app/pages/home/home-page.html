@@ -39,6 +39,16 @@
     <nb-entry-list [entries]="posts()" [headingLevel]="3" [tagLabels]="tagLabels()" />
   </section>
 
+  @if (articles().length) {
+    <section class="page__section" aria-labelledby="home-articles">
+      <div class="page__section-head">
+        <h2 id="home-articles">{{ locale.t('list.latestArticles') }}</h2>
+        <a [routerLink]="paths.articles(locale.lang())">{{ locale.t('list.allArticles') }}</a>
+      </div>
+      <nb-entry-list [entries]="articles()" [headingLevel]="3" [tagLabels]="tagLabels()" />
+    </section>
+  }
+
   @if (notes().length) {
     <section class="page__section" aria-labelledby="home-notes">
       <div class="page__section-head">

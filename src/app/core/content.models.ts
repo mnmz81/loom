@@ -5,10 +5,14 @@ export type Lang = 'he' | 'en';
 export const LANGS: readonly Lang[] = ['he', 'en'];
 export const DEFAULT_LANG: Lang = 'he';
 
-export type EntryType = 'post' | 'note';
+export type EntryType = 'post' | 'note' | 'article';
 
 /** Plural folder / URL segment for an entry type: 'post' → 'posts'. */
-export const TYPE_SEGMENT: Record<EntryType, 'posts' | 'notes'> = { post: 'posts', note: 'notes' };
+export const TYPE_SEGMENT: Record<EntryType, 'posts' | 'notes' | 'articles'> = {
+  post: 'posts',
+  note: 'notes',
+  article: 'articles',
+};
 
 export interface SeriesRef {
   key: string;             // = content/series/<key>.yaml
@@ -20,13 +24,13 @@ export interface EntryMeta {
   slug: string;            // kebab-case Latin, = folder name content/<type>s/<slug>/
   lang: Lang;              // language of THIS text. In a LangIndex, lang !== index.lang means "not translated" (fallback)
   title: string;
-  summary?: string;        // always set for posts (≤ 200 chars); never set for notes
+  summary?: string;        // always set for posts (≤ 200 chars); never set for notes; always set for articles
   date: string;            // 'YYYY-MM-DD'
   updated?: string;        // 'YYYY-MM-DD'
   tags: string[];          // lowercase kebab-case Latin keys, ≥ 1
   readingMinutes: number;  // ≥ 1
   cover?: string;          // '/images/...' (site-root relative, WITHOUT base path; see assetPath())
-  series?: SeriesRef;      // posts only
+  series?: SeriesRef;      // posts only (articles and notes never join a series)
   availableLangs: Lang[];  // languages this entry exists in, in LANGS order, ≥ 1
 }
 

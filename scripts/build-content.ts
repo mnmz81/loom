@@ -23,7 +23,7 @@ async function main(): Promise<void> {
   const count = (type: string) => all.filter((e) => e.type === type).length;
   const perLang = LANGS.map((lang) => `${lang} ${entries.filter((e) => e.lang === lang).length}`).join(', ');
   console.log(
-    `[content] ${count('post')} posts, ${count('note')} notes (${perLang}), ${indexes[LANGS[0]].tags.length} tags, ` +
+    `[content] ${count('post')} posts, ${count('article')} articles, ${count('note')} notes (${perLang}), ${indexes[LANGS[0]].tags.length} tags, ` +
       `${series.length} series, ${certificates.length} certificates, ${pages.length} sitemap pages${includeDrafts ? ' (drafts included)' : ''}`,
   );
 }

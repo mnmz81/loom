@@ -25,7 +25,7 @@ export const routes: Routes = [
         resolve: { index: langIndexResolver, series: seriesIndexResolver },
       },
       // List pages: page 1 at `posts`, pages 2…n at `posts/page/:page` (before `posts/:slug`).
-      ...(['post', 'note'] as const).flatMap((type) =>
+      ...(['post', 'note', 'article'] as const).flatMap((type) =>
         [TYPE_SEGMENT[type], `${TYPE_SEGMENT[type]}/page/:page`].map((path) => ({
           path,
           loadComponent: () => import('./pages/entries/entries-page').then((m) => m.EntriesPage),
@@ -42,6 +42,11 @@ export const routes: Routes = [
         path: 'notes/:slug',
         loadComponent: () => import('./pages/entry/entry-page').then((m) => m.EntryPage),
         resolve: { entry: entryResolver('note'), index: langIndexResolver },
+      },
+      {
+        path: 'articles/:slug',
+        loadComponent: () => import('./pages/entry/entry-page').then((m) => m.EntryPage),
+        resolve: { entry: entryResolver('article'), index: langIndexResolver },
       },
       {
         path: 'series',

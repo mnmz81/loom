@@ -9,6 +9,7 @@ Output JSON shape lives in `src/app/core/content.models.ts`; sample output in `s
 content/
   posts/<slug>/he.md        # a post in Hebrew
   posts/<slug>/en.md        # optional translation (same folder = same entry)
+  articles/<slug>/he.md|en.md  # articles and news: theory, new technologies (tab "Articles & news")
   notes/<slug>/he.md|en.md  # short notes / TIL
   series/<key>.yaml         # one file per series
   tags.yaml                 # optional display labels per tag
@@ -19,7 +20,7 @@ public/certificates/<key>.* # certificate files, referenced as /certificates/<ke
 
 - `<slug>` and `<key>`: lowercase Latin kebab-case `^[a-z0-9]+(-[a-z0-9]+)*$`. The slug is the URL and the translation key (Hebrew titles still get a Latin slug).
 - An entry folder holds 1–2 files named exactly `he.md` / `en.md`. Anything else in the folder is an error.
-- Same slug under both `posts/` and `notes/` is an error.
+- Same slug under more than one of `posts/`, `articles/`, `notes/` is an error.
 
 ## Frontmatter (YAML, strict — unknown keys fail the build)
 
@@ -36,6 +37,9 @@ Quote `title` and `summary` values (they often contain `: `). Unquoted `YYYY-MM-
 | `draft` | boolean | optional, default `false` |
 | `cover` | string | optional, starts with `/images/` |
 | `series` | `{ key: string, order: int ≥ 1 }` | optional; `key` must exist in `content/series/`; `order` unique per series across entries (both translations of one entry share it) |
+
+### Article (`content/articles/<slug>/<lang>.md`)
+Theory, explainers and news about new technology; posts stay the practical, teaching entries. Same keys as a post **except `series`** (not allowed): `title`, `summary` (1–200 chars), `date`, `updated`, `tags`, `draft`, `cover`. URL: `/<lang>/articles/<slug>`; list at `/<lang>/articles`. The same rules apply (he/en parity, shared facts, 6-minute limit).
 
 ### Note (`content/notes/<slug>/<lang>.md`)
 | Key | Type | Rules |

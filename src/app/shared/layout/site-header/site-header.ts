@@ -72,6 +72,7 @@ export class SiteHeader {
     return [
       link('nav.home', PATHS.home(lang), true),
       link('nav.posts', PATHS.posts(lang)),
+      link('nav.articles', PATHS.articles(lang)),
       link('nav.series', PATHS.seriesList(lang)),
       link('nav.certificates', PATHS.certificates(lang)),
       link('nav.search', PATHS.search(lang), false, 'Control+K Meta+K'),

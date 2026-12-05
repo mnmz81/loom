@@ -6,7 +6,7 @@
         <li>
           <a class="related__link" [routerLink]="path(item)" [attr.hreflang]="foreignLang(item)">
             <mui-badge class="related__type" size="sm">{{
-              locale.t(item.type === 'post' ? 'type.post' : 'type.note')
+              locale.t(item.type === 'post' ? 'type.post' : item.type === 'article' ? 'type.article' : 'type.note')
             }}</mui-badge>
             <span
               class="related__ref"

@@ -30,9 +30,9 @@ export function setSharedFacts(markdown: string, facts: SharedFacts): string {
   return `---\n${lines.join('\n')}\n---\n${markdown.slice(match[0].length)}`;
 }
 
-/** Applies `facts` to `content/<posts|notes>/<slug>/{he,en}.md`; returns the files it changed. */
+/** Applies `facts` to `content/<posts|articles|notes>/<slug>/{he,en}.md`; returns the files it changed. */
 export function updateEntry(contentDir: string, slug: string, facts: SharedFacts): string[] {
-  const dir = ['posts', 'notes'].map((t) => join(contentDir, t, slug)).find((d) => existsSync(d));
+  const dir = ['posts', 'articles', 'notes'].map((t) => join(contentDir, t, slug)).find((d) => existsSync(d));
   if (!dir) throw new Error(`no entry ${slug}`);
   const files = ['he.md', 'en.md'].map((f) => join(dir, f)).filter((f) => existsSync(f));
   for (const file of files) writeFileSync(file, setSharedFacts(readFileSync(file, 'utf8'), facts));

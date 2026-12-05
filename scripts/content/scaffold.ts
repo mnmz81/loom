@@ -46,7 +46,7 @@ const quote = (value: string) => JSON.stringify(value);
 
 function frontmatter(type: EntryType, lang: string, { date, tags }: ScaffoldOptions, series?: { key: string; order: number }): string {
   const lines = [`title: ${quote(lang === 'he' ? 'TODO כותרת' : 'TODO title')}`];
-  if (type === 'post') lines.push(`summary: ${quote(lang === 'he' ? 'TODO תקציר (עד 200 תווים)' : 'TODO summary (up to 200 characters)')}`);
+  if (type !== 'note') lines.push(`summary: ${quote(lang === 'he' ? 'TODO תקציר (עד 200 תווים)' : 'TODO summary (up to 200 characters)')}`);
   lines.push(`date: ${date}`, `tags: [${tags.join(', ')}]`);
   if (series) lines.push(`series: { key: ${series.key}, order: ${series.order} }`);
   lines.push('draft: true');

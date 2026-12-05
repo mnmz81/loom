@@ -47,6 +47,14 @@ describe('scaffoldEntry', () => {
     expect(fm(result.files[1])['series']).toEqual({ key: 'py', order: 8 });
   });
 
+  it('writes articles with a summary, in articles/, and refuses a series', () => {
+    const contentDir = makeContent({ 'series/s.yaml': 'title: { he: ס, en: S }\n' });
+    const result = scaffoldEntry({ contentDir, type: 'article', slug: 'news', tags: ['ai'], date: '2026-10-12' });
+    expect(result.files[0]).toBe(join(contentDir, 'articles/news/he.md'));
+    expect(readFileSync(result.files[1], 'utf8')).toContain('summary:');
+    expect(() => scaffoldEntry({ contentDir, type: 'article', slug: 'n2', tags: ['ai'], date: '2026-10-12', series: 's' })).toThrow(/only posts/);
+  });
+
   it('writes notes without summary or series and reports tags missing from tags.yaml', () => {
     const contentDir = makeContent();
     const result = scaffoldEntry({ contentDir, type: 'note', slug: 'til', tags: ['git', 'cli'], date: '2026-10-12' });

@@ -100,7 +100,7 @@ export function toRouterPath(url: string, baseHref: string): string {
 }
 
 function toEntryType(value: string | undefined): EntryType | null {
-  return value === 'post' || value === 'note' ? value : null;
+  return value === 'post' || value === 'note' || value === 'article' ? value : null;
 }
 
 /** Runtime full-text search over the Pagefind index the build writes to `<base>/pagefind/`. */

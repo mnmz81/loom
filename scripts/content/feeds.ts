@@ -66,6 +66,7 @@ export function sitemapPages(index: LangIndex, series: SeriesIndex): SitemapPage
   return [
     everyLang(PATHS.home),
     everyLang(PATHS.posts),
+    everyLang(PATHS.articles),
     everyLang(PATHS.notes),
     everyLang(PATHS.seriesList),
     everyLang(PATHS.certificates),

@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 
 rm -rf .e2e-content
 cp -R content .e2e-content
-for dir in posts notes series; do
+for dir in posts articles notes series; do
   [ -d "e2e/content/$dir" ] && cp -R "e2e/content/$dir/." ".e2e-content/$dir/"
 done
 [ -f e2e/content/tags.yaml ] && { echo >> .e2e-content/tags.yaml; cat e2e/content/tags.yaml >> .e2e-content/tags.yaml; }

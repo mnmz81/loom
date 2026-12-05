@@ -11,6 +11,9 @@ describe('PATHS', () => {
     expect(PATHS.posts('he', 1)).toBe('/he/posts');
     expect(PATHS.posts('en', 3)).toBe('/en/posts/page/3');
     expect(PATHS.notes('he', 2)).toBe('/he/notes/page/2');
+    expect(PATHS.articles('en')).toBe('/en/articles');
+    expect(PATHS.articles('he', 3)).toBe('/he/articles/page/3');
+    expect(PATHS.entry('en', 'article', 'x')).toBe('/en/articles/x');
   });
 });
 
