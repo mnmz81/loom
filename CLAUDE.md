@@ -11,6 +11,7 @@ Always prefix commands with `./scripts/with-node.sh` (system Node is 20):
 ./scripts/with-node.sh npx tsx scripts/check-content.ts  # validate content/** only (no public/ or dist/ writes)
 ./scripts/with-node.sh npm run build         # content → OG → ng build → postbuild
 ./scripts/with-node.sh npm run build:e2e     # same, plus the sample entries in e2e/content (needed before npm run e2e)
+./scripts/with-node.sh npm run review         # PRIVATE local review UI (127.0.0.1 only; statuses in ~/.loom-review, never in the repo or site)
 ./scripts/with-node.sh npm run e2e           # Playwright against dist/ (run build:e2e first)
 ./scripts/with-node.sh node scripts/visual-diff.mjs <dir>  # UI refactors: 1st run saves baseline screenshots, later runs list pages whose pixels changed (needs serve-dist on :4321)
 ```
