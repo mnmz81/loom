@@ -8,6 +8,7 @@
     "og": "tsx scripts/build-og.ts",
     "new-post": "tsx scripts/new-post.ts",
     "review": "tsx scripts/review.ts",
+    "ingest": "tsx scripts/ingest.ts",
     "add-certificate": "tsx scripts/add-certificate.ts",
     "build": "npm run content && npm run og && ng build",
     "postbuild": "tsx scripts/postbuild.ts",
