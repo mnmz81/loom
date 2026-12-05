@@ -3,7 +3,6 @@ title: "Gemini Nano 4: המודל של גוגל שרץ על המכשיר, על �
 summary: "הוצג באפריל על בסיס Gemma 4 ויצא באוגוסט על שבעה טלפונים. מה זה, מי יכול להריץ אותו, ואילו מספרים נוגעים ל-Gemma ולא ל-Nano."
 date: 2026-12-05
 tags: [ai, llm, android]
-draft: true
 ---
 
 **Gemini Nano** הוא המודל שגוגל מריצה על הטלפון עצמו, דרך AICore של אנדרואיד. את Nano 4 הציגה גוגל ב-2 באפריל 2026 יחד עם Gemma 4 ([בלוג המפתחים של אנדרואיד](https://developer.android.com/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview), [9to5Google](https://9to5google.com/2026/04/02/gemini-nano-4/)).
