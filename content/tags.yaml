@@ -10,6 +10,7 @@ python: { he: Python, en: Python }
 angular: { he: Angular, en: Angular }
 typescript: { he: TypeScript, en: TypeScript }
 aws: { he: AWS, en: AWS }
+android: { he: אנדרואיד, en: Android }
 cloud: { he: ענן, en: Cloud }
 linux: { he: Linux, en: Linux }
 ai: { he: בינה מלאכותית, en: AI }
