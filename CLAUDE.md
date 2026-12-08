@@ -16,7 +16,7 @@ Always prefix commands with `./scripts/with-node.sh` (system Node is 20):
 ./scripts/with-node.sh node scripts/visual-diff.mjs <dir>  # UI refactors: 1st run saves baseline screenshots, later runs list pages whose pixels changed (needs serve-dist on :4321)
 ```
 
-`content/` holds only real blog posts. Test-only sample entries (a series, an English-only note, a Hebrew-only post) live in `e2e/content/` and are merged in by `build:e2e`; never publish them.
+`content/` holds only real entries (posts, articles, certificates, series, tags). Test-only sample entries (a series, an English-only note, a Hebrew-only post) live in `e2e/content/` and are merged in by `build:e2e`; never publish them.
 
 ## Contracts (do not change without updating every consumer)
 - `src/app/core/content.models.ts` — JSON shape between pipeline and app
@@ -38,8 +38,11 @@ Posts (`content/posts`) teach a skill step by step. Articles (`content/articles`
 ### Article from a topic, URL or text
 `npm run ingest -- --topic "..." | --url https://... | --file notes.txt` saves a private request (`~/.loom-review/ingest/`), then run the project skill **`ingest-article`** (`.claude/skills/ingest-article/SKILL.md`): researched, cross-checked he/en **draft**, never committed until approved in `npm run review`.
 
+### Reviewing an article
+Review an article (new or edited) with the global skill **`writing:article-writing`** (news-story form): fact-check every claim against official sources and attribute what only press reports support.
+
 ### Length and style (every post, new or edited)
-- **Max 6 minutes reading time per language** (`python3 scripts/reading-time.py <slug>`). Longer → split into a series of posts, each standing on its own. The build fails above 6 min (`MAX_READING_MINUTES` in `scripts/content/collect.ts`). Only exception: the cheat sheets `git-commands` and `linux-commands` (`REFERENCE_PAGES`), which stay one page to search in. They still get no padding or repetition.
+- **Max 6 minutes reading time per language** (`python3 scripts/reading-time.py <slug>`, posts and articles). Longer → split into a series of posts, each standing on its own. The build fails above 6 min (`MAX_READING_MINUTES` in `scripts/content/collect.ts`). Only exception: the cheat sheets `git-commands` and `linux-commands` (`REFERENCE_PAGES`), which stay one page to search in. They still get no padding or repetition.
 - **No padding, no repetition.** Say each thing once, in the place it belongs. No intro that restates the title, no "as we saw above", no closing recap of the sections, no paragraph that explains what the next code block shows and then a line under it that explains it again. Prefer one example over two that teach the same thing. If a sentence can go without losing a fact, it goes.
 
 The site has no write path (no CMS, no request form): posts are written only on the author's computer, by asking Claude Code here.
