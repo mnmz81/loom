@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verifies and commits a batch of finished posts on a new branch, opens a PR, waits for its checks,
+# Verifies and commits a batch of finished posts or articles on a new branch, opens a PR, waits for its checks,
 # waits for you to merge it, then waits for the Deploy run. (main accepts changes only through a PR.)
 # Usage: ./scripts/publish-posts.sh "<commit message>" <slug> [<slug> ...] [-- <extra path> ...]
 #   e.g. ./scripts/publish-posts.sh "content: typescript posts 3-6 (en + he)" typescript-tsconfig typescript-functions
@@ -13,7 +13,9 @@ shift
 first="$1"
 paths=()
 while [ $# -gt 0 ] && [ "$1" != "--" ]; do
-  paths+=("content/posts/$1")
+  dir=$(ls -d content/{posts,articles,notes}/"$1" 2>/dev/null | head -1)
+  [ -n "$dir" ] || { echo "$1: not in content/posts, articles or notes" >&2; exit 1; }
+  paths+=("$dir")
   python3 scripts/reading-time.py "$1"
   shift
 done
