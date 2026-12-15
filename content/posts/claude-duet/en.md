@@ -1,13 +1,15 @@
 ---
 title: "Claude Duet: an agent that reaches out first"
-summary: "Claude Duet is an Anthropic agent that works in the cloud on your connected apps, sends a morning brief, and asks for approval before sending, paying, signing or deleting anything."
+summary: "Claude Duet is an Anthropic agent that works in the cloud on your connected apps and asks approval before sending, paying or deleting. Since December 10 it is available in Israel."
 date: 2026-10-23
+updated: 2026-12-15
 tags: [ai, agents]
+series: { key: claude-duet, order: 1 }
 ---
 
-A chat waits for you to write. [Claude Duet](https://claude.com/product/claude-duet), which Anthropic announced on October 21, 2026 as a research preview, works the other way: it goes through the apps you connected, decides what needs your attention and reaches out to you. The stated audience is professionals and small business owners.
+A chat waits for you to write. [Claude Duet](https://claude.com/product/claude-duet) works the other way: it goes through the apps you connected, decides what needs your attention and reaches out to you. Anthropic announced it on October 21, 2026 as a research preview and ended the preview, with no waitlist, on December 10 ([announcement](https://claude.com/resources/articles/claude-duet)). **Israel is on the list of supported countries** ([Help Center](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)).
 
-The facts here follow the [official announcement](https://claude.com/resources/articles/claude-duet) and the [Help Center guide](https://support.claude.com/en/articles/17631495-getting-started-with-claude-duet). I had no access to the product itself, and in a preview the details will change.
+The facts here follow Anthropic's pages, not hands-on use, and the details change often.
 
 ## What it does
 
@@ -16,7 +18,7 @@ The facts here follow the [official announcement](https://claude.com/resources/a
 - **One thread.** You type or talk to it in one ongoing thread, whether the request takes a minute or is a weeklong project. You can open channels by topic, and they share the same memory.
 - **Bigger jobs.** It picks which apps to use and how much effort to spend. Results come back as editable files: research briefs, financial models, slide decks and dashboards, in the **Make** tab. The **Tasks** tab shows what is in progress and what waits for you. Duet can suggest that a task is done, but only you mark it complete.
 
-It runs on **its own virtual machine in the cloud**, with a browser, so your phone or laptop does not need to stay on. For sites without a connector it uses that browser. Memory, skills and connected apps carry over from your Claude account, so there is no setup from scratch. According to Anthropic it can use more than 6,000 connectors and plugins, among them Gmail, Google Calendar, Slack, QuickBooks, HubSpot and Docusign. Duet runs on Claude Opus 5.5.
+It runs on **its own virtual machine in the cloud**, with a browser, so your phone or laptop does not need to stay on. For sites without a connector it uses that browser. Memory, skills and connected apps carry over from your Claude account, so there is no setup from scratch. Anthropic cites more than 6,000 connectors and plugins in its announcement and "15,000+ tools" on the product page, among them Gmail, Google Calendar, Slack, QuickBooks, HubSpot and Docusign. Duet runs on Claude Opus 5.5.
 
 ## Approvals and what is always off-limits
 
@@ -32,22 +34,27 @@ The other safeguards, per the announcement:
 
 You can disconnect any app at any time. Disconnecting stops future access, but the memory of what it already saw stays.
 
-## Limits in the preview
+## Limits
 
-- No model choice: Opus 5.5, and Duet sets the effort level itself.
-- You cannot watch its browser or take it over.
+- Pro and Team Standard have no model choice: Duet runs on Opus 5.5 and sets the effort. Max, Ultra and most Team Premium seats can switch to Claude Fable 5.2 and pick the effort.
 - Check-ins run at intervals, so something urgent that arrives between them may wait.
-- It does not make calls or send texts. Email from your connected accounts it does, with approval.
-- It reads your Claude work but does not edit it, and does not see every file on your computer.
-- According to the Help Center, Microsoft 365 is not supported yet.
-- According to the announcement, it may misread a thread or misjudge urgency, and personal tasks such as booking tickets are weaker than work tasks.
+- It does not make calls or send texts. It cannot see files on your computer unless you attach them or, in the Mac app, allow a folder.
+- Slack works with limited features, and Personal Finance is not available.
+- Link and Shop Pay purchases are US-only, on Pro, Max and Ultra. In Israel you can use Duet for everything else.
+- It may misread a thread or misjudge urgency, and personal tasks such as booking tickets are weaker than work tasks.
 
-## How to join
+## How to start in Israel
 
-At the time of writing you need:
+1. **Plan.** Pro, Max, Ultra or Team, at no extra charge. Free is not eligible, and Enterprise is in private beta through sales. Eligibility follows the country your plan is billed in, which must be a supported country. Plans billed in the UK, Switzerland and the EEA are not yet included.
+2. **Team.** Duet turns on for Team plans in supported countries on December 17, 2026. An owner can choose "Enable now" or "Keep disabled" under Organization settings, then Products, then Claude Duet.
+3. **App.** [claude.ai/duet](https://claude.ai/duet) in a browser, or the iPhone and Android apps from the [product page](https://claude.com/product/claude-duet). The Mac app needs Apple silicon and macOS 26.5 or later ([guide](https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac)).
+4. **Connect.** Sign in with your Claude account. Apps you already connected carry over. Add email and calendar, then tell Duet what you need or ask what it can do.
+5. **Rules.** Under Settings, Rules, set what it may do without asking. Paying always asks, even with a rule.
 
-- A Pro or Max plan and a US-based Claude account. Not Team or Enterprise yet, and Anthropic says that is planned.
-- A spot on the waitlist from the product page. Invitations go out in waves with no guaranteed date, and access is tied to the email you signed up with, so sign up with your Claude account's email.
-- The iPhone or Android app, or claude.ai in a browser.
+Duet uses your plan's five-hour and weekly limits. Background work, such as the morning brief and check-ins, counts toward the weekly limit only. When a limit runs out, the brief and check-ins pause until the reset. To use less, turn them off or choose "Pause all scheduled tasks" in Settings.
 
-There is no extra charge during the preview, but Duet draws on your plan's limits at the same rate as chat, including the five-hour and weekly limits. Background work counts too, such as the morning brief and periodic check-ins, and big jobs such as a financial model use more, so limits may run out sooner. Everyone admitted gets one full limit reset, usable until November 30, 2026. These terms will change, so check the Help Center guide before relying on them.
+## Leaving and deleting data
+
+Turning Duet off and deleting its data is in Settings (Account on the web, Privacy and data on Mac). Deletion stops its scheduled tasks and disconnects 1Password, Link and Shop Pay, but does not delete your connectors or your Claude memory. Disconnecting an app deletes Claude's copy of its sign-in token. What Duet already learned stays in its memory until you delete the data, and access at the source must be removed in the other service's own settings.
+
+I could not find in Anthropic's pages whether Duet conversations are used to train models. Check the [privacy policy](https://www.anthropic.com/legal/privacy) before connecting sensitive accounts.
