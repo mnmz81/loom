@@ -3,7 +3,6 @@ title: "How Anthropic made claude.ai about 3x faster in two weeks, with Claude"
 summary: "Anthropic's performance sprint on claude.ai and the desktop app: the real numbers, the benchmark-driven loop, the guardrails, and what the 3x does and does not mean."
 date: 2026-12-17
 tags: [ai, agents, dev-tools]
-draft: true
 ---
 
 In August 2026 Anthropic ran a two-week sprint to speed up claude.ai and the Claude desktop app, and Claude did most of the work. The engineers Raymond Wang, Sam Attard and Issac G. described it on September 23 in [How we made claude.ai 3x faster in two weeks](https://claude.dev/blog/how-we-made-claude-ai-faster/). Every figure below comes from that post unless noted. It is Anthropic's own account, and the numbers are from its field telemetry (RUM, August 13 against August 27).

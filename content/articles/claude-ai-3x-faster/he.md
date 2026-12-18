@@ -3,7 +3,6 @@ title: "איך Anthropic האיצה את claude.ai פי 3 בשבועיים, בע
 summary: "ספרינט הביצועים של Anthropic על claude.ai ואפליקציית שולחן העבודה: המספרים, לולאת העבודה סביב בנצ'מרקים, רשתות הביטחון, ומה ה-3x אומר ומה לא."
 date: 2026-12-17
 tags: [ai, agents, dev-tools]
-draft: true
 ---
 
 באוגוסט 2026 Anthropic הריצה ספרינט של שבועיים להאצת claude.ai ואפליקציית Claude לשולחן העבודה, ו-Claude עשה את רוב העבודה. המהנדסים Raymond Wang, Sam Attard ו-Issac G. תיארו אותו ב-23 בספטמבר בפוסט [How we made claude.ai 3x faster in two weeks](https://claude.dev/blog/how-we-made-claude-ai-faster/). כל המספרים כאן לקוחים מהפוסט הזה, אלא אם צוין אחרת. זה הסיפור של Anthropic עצמה, והמספרים מגיעים מטלמטריית שטח (RUM, 13 באוגוסט מול 27 באוגוסט).
