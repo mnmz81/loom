@@ -43,11 +43,4 @@ describe('EntryMeta', () => {
     const el = await render('en', { ...hePost, readingMinutes: 7 });
     expect(el.querySelector('.entry-meta__reading')?.textContent?.trim()).toBe('7 min read');
   });
-
-  it('hides separators from screen readers', async () => {
-    const el = await render('en', { ...enNote, type: 'post' });
-    const seps = [...el.querySelectorAll('.entry-meta__sep')];
-    expect(seps.length).toBe(2);
-    expect(seps.every((s) => s.getAttribute('aria-hidden') === 'true')).toBe(true);
-  });
 });

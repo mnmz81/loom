@@ -5,7 +5,7 @@ test('certificate pictures load, and a click opens the large view (Escape closes
   page,
 }) => {
   await gotoReady(page, 'en/certificates');
-  const first = page.locator('button.certificates__image').first();
+  const first = page.locator('.certificates__image button').first();
   await expect(first.locator('img')).toHaveJSProperty('complete', true);
   expect(
     await first.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth),

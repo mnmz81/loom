@@ -8,14 +8,15 @@
       @for (card of cards(); track card.key) {
         <li class="certificates__cell">
           <mui-card class="certificates__item" variant="flat">
-          <button
-            type="button"
+          <mui-image-zoom
             class="certificates__image"
-            [attr.aria-label]="card.enlarge"
-            (click)="enlarge(card)"
+            [src]="card.src"
+            [alt]="card.alt"
+            [enlargeLabel]="locale.t('certificates.enlarge')"
+            [closeLabel]="locale.t('certificates.close')"
           >
-            <img [src]="card.src" [alt]="card.alt" loading="lazy" decoding="async" />
-          </button>
+            <a slot="footer" class="certificates__original" [href]="card.href">{{ locale.t('certificates.original') }}</a>
+          </mui-image-zoom>
           <div class="certificates__body">
             <h2 class="certificates__title" dir="auto">{{ card.title }}</h2>
             <p class="certificates__meta">
@@ -43,19 +44,3 @@
     <mui-empty class="certificates__empty" [description]="locale.t('certificates.empty')" />
   }
 </div>
-
-<!-- Large view: a modal dialog (focus trap, Escape and inert page come from the native <dialog> inside). -->
-<mui-dialog
-  class="certificates__dialog"
-  size="lg"
-  [(open)]="dialogOpen"
-  [ariaLabel]="selected()?.title"
-  [closeLabel]="locale.t('certificates.close')"
->
-  @if (selected(); as card) {
-    <img class="certificates__large" [src]="card.src" [alt]="card.alt" />
-  }
-  @if (selected(); as card) {
-    <a slot="footer" class="certificates__original" [href]="card.href">{{ locale.t('certificates.original') }}</a>
-  }
-</mui-dialog>
