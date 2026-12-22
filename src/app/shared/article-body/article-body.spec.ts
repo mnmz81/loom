@@ -1,4 +1,3 @@
-import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { Entry, Lang } from '../../core/content.models';
 import { LocaleService } from '../../core/i18n/locale.service';
@@ -13,13 +12,6 @@ const shikiHtml =
   '<code><span class="line"><span style="--shiki-light:#111;--shiki-dark:#eee">a</span></span>\n' +
   '<span class="line"><span>b</span></span></code></pre><pre><code>second</code></pre>';
 
-let writeText: ReturnType<typeof vi.fn>;
-
-function stubClipboard(impl: () => Promise<void> = () => Promise.resolve()) {
-  writeText = vi.fn(impl);
-  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-}
-
 async function render(lang: Lang, html: string) {
   TestBed.inject(LocaleService).setLang(lang);
   const fixture = TestBed.createComponent(ArticleBody);
@@ -28,14 +20,8 @@ async function render(lang: Lang, html: string) {
   return { fixture, el: fixture.nativeElement as HTMLElement };
 }
 
-const flush = () => new Promise<void>((resolve) => queueMicrotask(resolve));
-const buttons = (el: HTMLElement) => [...el.querySelectorAll<HTMLButtonElement>('.nb-code__copy')];
-
 describe('ArticleBody', () => {
-  beforeEach(() => stubClipboard());
   afterEach(() => {
-    vi.useRealTimers();
-    Reflect.deleteProperty(navigator, 'clipboard');
     TestBed.inject(LocaleService).setLang('he');
   });
 
@@ -54,101 +40,19 @@ describe('ArticleBody', () => {
     expect(el.querySelector('pre')?.getAttribute('dir')).toBe('ltr');
   });
 
-  it('adds a Hebrew copy button with a polite live region after each <pre> (he)', async () => {
+  it('wraps each <pre> in a left-to-right frame with a Hebrew-labelled copy button (he)', async () => {
     const { el } = await render('he', shikiHtml);
-    const wrappers = [...el.querySelectorAll('.nb-code')];
-    expect(wrappers.length).toBe(2);
-    expect(wrappers.every((w) => w.getAttribute('dir') === 'ltr')).toBe(true);
-    expect(wrappers.every((w) => w.firstElementChild?.tagName === 'PRE')).toBe(true);
-    const [button] = buttons(el);
-    expect(button.type).toBe('button');
-    expect(button.textContent).toBe('העתקה');
-    expect(button.querySelector('span')?.getAttribute('aria-live')).toBe('polite');
+    const frames = [...el.querySelectorAll('.mui-code-block')];
+    expect(frames.length).toBe(2);
+    expect(frames.every((f) => f.getAttribute('dir') === 'ltr')).toBe(true);
+    expect(frames.every((f) => f.querySelector('pre') !== null)).toBe(true);
+    const buttons = [...el.querySelectorAll('mui-copy-button')];
+    expect(buttons.length).toBe(2);
+    expect(buttons[0].textContent).toContain('העתקה');
   });
 
-  it('copies the code text, says "Copied" for 2s, then resets (en)', async () => {
+  it('labels the copy button in English (en)', async () => {
     const { el } = await render('en', enNote.html);
-    const [button] = buttons(el);
-    expect(button.textContent).toBe('Copy');
-    vi.useFakeTimers();
-
-    button.click();
-    await flush();
-    expect(writeText).toHaveBeenCalledWith('let x = 1;');
-    expect(button.textContent).toBe('Copied');
-    expect(button.classList.contains('is-copied')).toBe(true);
-
-    vi.advanceTimersByTime(1999);
-    expect(button.textContent).toBe('Copied');
-    vi.advanceTimersByTime(1);
-    expect(button.textContent).toBe('Copy');
-    expect(button.classList.contains('is-copied')).toBe(false);
-  });
-
-  it('copies multi-line code from the clicked block only', async () => {
-    const { el } = await render('en', shikiHtml);
-    buttons(el)[1].click();
-    await flush();
-    expect(writeText).toHaveBeenCalledWith('second');
-    buttons(el)[0].click();
-    await flush();
-    expect(writeText).toHaveBeenLastCalledWith('a\nb');
-  });
-
-  it('leaves the label alone when the clipboard write fails', async () => {
-    stubClipboard(() => Promise.reject(new Error('denied')));
-    const { el } = await render('en', enNote.html);
-    buttons(el)[0].click();
-    await flush();
-    await flush();
-    expect(buttons(el)[0].textContent).toBe('Copy');
-  });
-
-  it('ignores clicks outside the copy buttons', async () => {
-    const { el } = await render('en', shikiHtml);
-    el.querySelector<HTMLElement>('pre')!.click();
-    el.querySelector<HTMLElement>('p')!.click();
-    expect(writeText).not.toHaveBeenCalled();
-  });
-
-  it('relabels buttons when the language changes', async () => {
-    const { fixture, el } = await render('he', shikiHtml);
-    TestBed.inject(LocaleService).setLang('en');
-    await fixture.whenStable();
-    expect(buttons(el).map((b) => b.textContent)).toEqual(['Copy', 'Copy']);
-    expect(el.querySelectorAll('.nb-code').length).toBe(2);
-  });
-
-  it('adds buttons again when the HTML changes', async () => {
-    const { fixture, el } = await render('en', shikiHtml);
-    fixture.componentRef.setInput('html', hePost.html);
-    await fixture.whenStable();
-    expect(buttons(el).length).toBe(1);
-  });
-
-  it('clears pending reset timers on destroy', async () => {
-    const { fixture, el } = await render('en', enNote.html);
-    vi.useFakeTimers();
-    const [button] = buttons(el);
-    button.click();
-    await flush();
-    expect(button.textContent).toBe('Copied');
-    fixture.destroy();
-    vi.advanceTimersByTime(5000);
-    expect(button.textContent).toBe('Copied'); // the reset callback never ran
-  });
-
-  it('adds no buttons without the Clipboard API', async () => {
-    Reflect.deleteProperty(navigator, 'clipboard');
-    const { el } = await render('en', shikiHtml);
-    expect(buttons(el).length).toBe(0);
-    expect(el.querySelectorAll('pre').length).toBe(2);
-  });
-
-  it('adds no buttons on the server', async () => {
-    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });
-    const { el } = await render('he', shikiHtml);
-    expect(buttons(el).length).toBe(0);
-    expect(el.querySelector('.nb-code')).toBeNull();
+    expect(el.querySelector('mui-copy-button')?.textContent).toContain('Copy');
   });
 });

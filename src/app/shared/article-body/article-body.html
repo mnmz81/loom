@@ -1,7 +1,9 @@
 <div
   #body
-  class="prose"
+  class="mui-prose prose"
+  muiCodeBlock
   data-pagefind-body
+  [copyLabel]="locale.t('code.copy')"
+  [copiedLabel]="locale.t('code.copied')"
   [innerHTML]="safeHtml()"
-  (click)="onClick($event)"
 ></div>
