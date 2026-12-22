@@ -40,12 +40,12 @@ describe('EntryCard', () => {
     expect(time?.textContent?.trim()).toBe(
       TestBed.inject(LocaleService).formatDate('2026-10-05', 'he'),
     );
-    const heading = el.querySelector('h2.entry-card__title');
+    const heading = el.querySelector('h2');
     expect(heading).not.toBeNull();
     const link = heading?.querySelector('a');
     expect(link?.getAttribute('href')).toBe('/he/posts/rust-borrowing');
     expect(link?.textContent?.trim()).toBe(entry.title);
-    expect(el.querySelector('.entry-card__summary')?.textContent?.trim()).toBe(entry.summary);
+    expect(el.querySelector('.summary')?.textContent?.trim()).toBe(entry.summary);
     expect(el.querySelector('nb-tag-list a')?.getAttribute('href')).toBe('/he/tags/rust');
     expect(el.querySelectorAll('nb-tag-list a').length).toBe(1);
   });
@@ -55,18 +55,18 @@ describe('EntryCard', () => {
     const { el } = await render('en', entry);
     expect(el.querySelector('.entry-card__type')?.textContent?.trim()).toBe('Note');
     expect(el.querySelector('time')?.textContent?.trim()).toBe('September 28, 2026');
-    expect(el.querySelector('.entry-card__link')?.getAttribute('href')).toBe(
+    expect(el.querySelector('a.link')?.getAttribute('href')).toBe(
       '/en/notes/git-undo-last-commit',
     );
-    expect(el.querySelector('.entry-card__summary')).toBeNull();
+    expect(el.querySelector('.summary')).toBeNull();
   });
 
   it('no badge, hreflang or lang for an entry in the UI language', async () => {
     const { el } = await render('en', find(enIndex, 'git-undo-last-commit'));
     expect(el.querySelector('nb-lang-badge')).toBeNull();
-    expect(el.querySelector('.entry-card__link')?.hasAttribute('hreflang')).toBe(false);
-    expect(el.querySelector('.entry-card__title')?.hasAttribute('lang')).toBe(false);
-    expect(el.querySelector('.entry-card__title')?.hasAttribute('dir')).toBe(false);
+    expect(el.querySelector('a.link')?.hasAttribute('hreflang')).toBe(false);
+    expect(el.querySelector('h2')?.hasAttribute('lang')).toBe(false);
+    expect(el.querySelector('h2')?.hasAttribute('dir')).toBe(false);
   });
 
   it('marks a Hebrew-only fallback entry in the English UI (en)', async () => {
@@ -74,13 +74,13 @@ describe('EntryCard', () => {
     expect(entry.lang).toBe('he');
     const { el } = await render('en', entry);
     expect(el.querySelector('nb-lang-badge')?.textContent?.trim()).toBe('Hebrew only');
-    const link = el.querySelector('.entry-card__link');
+    const link = el.querySelector('a.link');
     expect(link?.getAttribute('href')).toBe('/he/posts/rust-ownership');
     expect(link?.getAttribute('hreflang')).toBe('he');
-    expect(el.querySelector('.entry-card__title')?.getAttribute('lang')).toBe('he');
-    expect(el.querySelector('.entry-card__summary')?.getAttribute('lang')).toBe('he');
-    expect(el.querySelector('.entry-card__title')?.getAttribute('dir')).toBe('rtl');
-    expect(el.querySelector('.entry-card__summary')?.getAttribute('dir')).toBe('rtl');
+    expect(el.querySelector('h2')?.getAttribute('lang')).toBe('he');
+    expect(el.querySelector('.summary')?.getAttribute('lang')).toBe('he');
+    expect(el.querySelector('h2')?.getAttribute('dir')).toBe('rtl');
+    expect(el.querySelector('.summary')?.getAttribute('dir')).toBe('rtl');
     // Tags still lead to the UI-language tag page.
     expect(el.querySelector('nb-tag-list a')?.getAttribute('href')).toBe('/en/tags/rust');
   });
@@ -89,17 +89,17 @@ describe('EntryCard', () => {
     const entry = find(heIndex, 'zsh-history-search');
     const { el } = await render('he', entry);
     expect(el.querySelector('nb-lang-badge')?.textContent?.trim()).toBe('אנגלית בלבד');
-    expect(el.querySelector('.entry-card__link')?.getAttribute('href')).toBe(
+    expect(el.querySelector('a.link')?.getAttribute('href')).toBe(
       '/en/notes/zsh-history-search',
     );
-    expect(el.querySelector('.entry-card__link')?.getAttribute('hreflang')).toBe('en');
-    expect(el.querySelector('.entry-card__title')?.getAttribute('lang')).toBe('en');
-    expect(el.querySelector('.entry-card__title')?.getAttribute('dir')).toBe('ltr');
+    expect(el.querySelector('a.link')?.getAttribute('hreflang')).toBe('en');
+    expect(el.querySelector('h2')?.getAttribute('lang')).toBe('en');
+    expect(el.querySelector('h2')?.getAttribute('dir')).toBe('ltr');
   });
 
   it('renders an h3 when headingLevel is 3', async () => {
     const { el } = await render('he', find(heIndex, 'rust-ownership'), 3);
-    expect(el.querySelector('h3.entry-card__title a')).not.toBeNull();
+    expect(el.querySelector('h3 a')).not.toBeNull();
     expect(el.querySelector('h2')).toBeNull();
   });
 

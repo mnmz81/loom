@@ -1,93 +1,32 @@
 :host {
   display: block;
+  min-inline-size: 0;
 }
 
-// A compact row: title and one-line summary, then date and the main tag. The whole row is the link.
-.entry-card {
-  position: relative;
-  display: grid;
-  gap: 0 var(--nb-space-5);
-  padding: var(--nb-space-3) var(--nb-space-3);
-  border-radius: var(--nb-radius-md);
-  transition: background-color var(--nb-duration-fast) var(--nb-ease-out);
-
-  &:hover {
-    background: var(--nb-color-surface-2);
-  }
+mui-entry-card {
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
-// Wide rows: text on the start side, date + tag on the end side.
+// Wide rows: title and one-line summary on the start side, date + tag on the end side.
 @media (min-width: 40rem) {
-  .entry-card {
+  mui-entry-card {
+    display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
+    column-gap: var(--nb-space-5);
+
+    ::ng-deep .title,
+    ::ng-deep .summary {
+      grid-column: 1;
+      min-inline-size: 0;
+    }
+
+    ::ng-deep .meta {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      justify-content: flex-end;
+      white-space: nowrap;
+    }
   }
-
-  .entry-card__title,
-  .entry-card__summary {
-    grid-column: 1;
-  }
-
-  .entry-card__meta {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    justify-content: flex-end;
-  }
-}
-
-.entry-card__title {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.entry-card__link {
-  color: var(--nb-color-text);
-  text-decoration: none;
-
-  &::after {
-    // The whole row is the click target.
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--nb-radius-md);
-  }
-
-  &:hover {
-    color: var(--nb-color-accent);
-  }
-
-  &:focus-visible {
-    outline: none;
-  }
-
-  &:focus-visible::after {
-    outline: 2px solid var(--nb-color-accent);
-    outline-offset: 2px;
-  }
-}
-
-.entry-card__summary {
-  overflow: hidden;
-  margin: var(--nb-space-1) 0 0;
-  color: var(--nb-color-muted);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.entry-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--nb-space-3);
-  color: var(--nb-color-muted);
-  font-size: 0.875rem;
-  white-space: nowrap;
-}
-
-.entry-card__tags {
-  position: relative; // above the row-wide link so the tag stays clickable
 }

@@ -2,46 +2,53 @@
   display: block;
 }
 
+.toc {
+  color: var(--nb-color-muted);
+  font-size: 0.9rem;
+
+  // Links: quiet until hovered; the title row gets a chevron instead of the browser's marker.
+  ::ng-deep a {
+    text-decoration: none;
+
+    &:hover {
+      color: var(--nb-color-accent);
+      text-decoration: underline;
+    }
+  }
+
+  ::ng-deep summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    color: var(--nb-color-text);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '';
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform var(--nb-duration-fast) var(--nb-ease-out);
+    }
+  }
+
+  ::ng-deep details[open] > summary::after {
+    transform: rotate(-135deg);
+  }
+}
+
 // Small screens: a quiet bordered box so the closed TOC reads as one control.
 @media (max-width: 63.99rem) {
-  .toc__details {
+  .toc {
     padding-inline: var(--nb-space-4);
     border: 1px solid var(--nb-color-border);
     border-radius: var(--nb-radius-md);
     background: var(--nb-color-surface);
   }
-
-  .toc__list {
-    padding-block-end: var(--nb-space-2);
-  }
-}
-
-.toc__list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.toc__link {
-  display: flex;
-  align-items: center;
-  min-block-size: var(--nb-touch-target);
-  padding-block: var(--nb-space-1);
-  padding-inline-end: var(--nb-space-3);
-  color: var(--nb-color-muted);
-  font-size: 0.9rem;
-  line-height: 1.4;
-  text-decoration: none;
-  transition: color var(--nb-duration-fast) var(--nb-ease-out);
-
-  &:hover {
-    color: var(--nb-color-accent);
-    text-decoration: underline;
-  }
-}
-
-.toc__item--sub .toc__link {
-  padding-inline-start: var(--nb-space-4);
-  font-size: 0.85rem;
 }

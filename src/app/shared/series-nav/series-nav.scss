@@ -36,50 +36,11 @@
   margin-block-start: var(--nb-space-3);
 }
 
-.series-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--nb-space-2);
-}
-
+// The compact bar (arrows, status, spacing) comes from mui-pager; only the series link is ours.
 .series-bar__title {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--nb-touch-target);
   color: var(--nb-color-accent);
   font-weight: 600;
-}
-
-.series-bar__part {
-  color: var(--nb-color-muted);
-}
-
-.series-bar__steps {
-  display: inline-flex;
-  gap: var(--nb-space-2);
-}
-
-// A 32px disc that reads as a button; the pseudo-element keeps the 44px touch target.
-.series-bar__step {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 2rem;
-  block-size: 2rem;
-  border-radius: var(--nb-radius-full);
-  background: var(--nb-color-surface-2);
-  color: var(--nb-color-text);
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -6px;
-  }
-
-  &:hover {
-    background: var(--nb-color-surface-2);
-    color: var(--nb-color-accent);
-  }
 }
