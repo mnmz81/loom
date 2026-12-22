@@ -34,7 +34,7 @@ describe('EntryList', () => {
     const { el } = await render('he', heIndex.entries);
     const items = el.querySelectorAll('ul.entry-list > li > nb-entry-card');
     expect(items.length).toBe(heIndex.entries.length);
-    const titles = [...el.querySelectorAll('.entry-card__link')].map((a) => a.textContent?.trim());
+    const titles = [...el.querySelectorAll('nb-entry-card a.link')].map((a) => a.textContent?.trim());
     expect(titles).toEqual(heIndex.entries.map((e) => e.title));
   });
 
@@ -67,7 +67,7 @@ describe('EntryList', () => {
     fixture.componentRef.setInput('headingLevel', 3);
     fixture.componentRef.setInput('tagLabels', { rust: 'ראסט' });
     await fixture.whenStable();
-    expect(el.querySelector('h3.entry-card__title')).not.toBeNull();
+    expect(el.querySelector('nb-entry-card h3')).not.toBeNull();
     expect(el.querySelector('nb-tag-list a')?.textContent?.trim()).toBe('#ראסט');
   });
 });

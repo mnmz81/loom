@@ -36,31 +36,31 @@ describe('Toc', () => {
   it('is a nav named and titled in Hebrew (he)', async () => {
     const el = await render('he', items);
     expect(el.querySelector('nav')?.getAttribute('aria-label')).toBe('בעמוד הזה');
-    const heading = el.querySelector('[role="heading"]');
-    expect(heading?.getAttribute('aria-level')).toBe('2');
+    const heading = el.querySelector('h2');
     expect(heading?.textContent?.trim()).toBe('בעמוד הזה');
   });
 
   it('is titled in English (en)', async () => {
     const el = await render('en', items);
-    expect(el.querySelector('[role="heading"]')?.textContent?.trim()).toBe('On this page');
+    expect(el.querySelector('h2')?.textContent?.trim()).toBe('On this page');
   });
 
   it('links each heading by fragment on the current page and indents h3 items', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/he/posts/rust-borrowing');
     const el = await render('he', items);
-    const links = [...el.querySelectorAll<HTMLAnchorElement>('.toc__link')];
-    expect(links.map((a) => a.getAttribute('href'))).toEqual([
-      '/he/posts/rust-borrowing#example',
-      '/he/posts/rust-borrowing#details',
-      '/he/posts/rust-borrowing#summary',
+    const links = [...el.querySelectorAll<HTMLAnchorElement>('a')];
+    expect(links.map((a) => a.getAttribute('href')?.split('#')[1])).toEqual([
+      'example',
+      'details',
+      'summary',
     ]);
     expect(links.map((a) => a.textContent?.trim())).toEqual(['Example', 'פרטים', 'סיכום']);
-    const subs = [...el.querySelectorAll('li')].map((li) =>
-      li.classList.contains('toc__item--sub'),
+    const indents = [...el.querySelectorAll<HTMLElement>('li')].map((li) =>
+      li.style.getPropertyValue('--mui-toc-indent'),
     );
-    expect(subs).toEqual([false, true, false]);
+    expect(indents[1]).not.toBe(indents[0]);
+    expect(indents[2]).toBe(indents[0]);
   });
 
   it('is hidden with fewer than two items', async () => {
@@ -68,18 +68,16 @@ describe('Toc', () => {
     expect((await render('en', [])).querySelector('nav')).toBeNull();
   });
 
-  it('starts closed (small screens) and opens on wide screens', async () => {
-    const closed = await render('he', items);
-    expect(closed.querySelector('button')?.getAttribute('aria-expanded')).toBe('false');
-
+  it('is a disclosure that starts closed below 64rem and open from it', async () => {
     const view = document.defaultView!;
     const original = view.matchMedia;
-    view.matchMedia = ((query: string) => ({
-      matches: query === '(min-width: 64rem)',
-    })) as typeof view.matchMedia;
+    const stub = (wide: boolean) =>
+      ((query: string) => ({ matches: wide && query === '(min-width: 64rem)' })) as typeof view.matchMedia;
     try {
-      const open = await render('he', items);
-      expect(open.querySelector('button')?.getAttribute('aria-expanded')).toBe('true');
+      view.matchMedia = stub(false);
+      expect((await render('he', items)).querySelector('details')?.hasAttribute('open')).toBe(false);
+      view.matchMedia = stub(true);
+      expect((await render('he', items)).querySelector('details')?.hasAttribute('open')).toBe(true);
     } finally {
       view.matchMedia = original;
     }

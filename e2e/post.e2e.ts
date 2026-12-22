@@ -38,7 +38,8 @@ test.describe('series navigation', () => {
 
   test('he: part 2 of 2 has a previous link to part 1 and no next', async ({ page }) => {
     await gotoReady(page, 'he/posts/rust-borrowing');
-    const nav = page.getByRole('navigation', { name: new RegExp(SERIES_TITLE.he) });
+    // The full nav at the end of the post (the top bar is a second, compact landmark).
+    const nav = page.locator('.entry__series').getByRole('navigation');
     await expect(nav.getByRole('link', { name: SERIES_TITLE.he })).toHaveAttribute('href', /\/loom\/he\/series\/learning-rust$/);
     await expect(nav.getByText(part('he', 2))).toBeVisible();
     const prev = nav.getByRole('link', { name: new RegExp(t('he', 'series.prev')) });
@@ -52,7 +53,8 @@ test.describe('series navigation', () => {
 
   test('he: part 1 of 2 has a next link to part 2 and no previous', async ({ page }) => {
     await gotoReady(page, 'he/posts/rust-ownership');
-    const nav = page.getByRole('navigation', { name: new RegExp(SERIES_TITLE.he) });
+    // The full nav at the end of the post (the top bar is a second, compact landmark).
+    const nav = page.locator('.entry__series').getByRole('navigation');
     await expect(nav.getByText(part('he', 1))).toBeVisible();
     await expect(nav.getByRole('link', { name: new RegExp(t('he', 'series.prev')) })).toHaveCount(0);
     const next = nav.getByRole('link', { name: new RegExp(t('he', 'series.next')) });
@@ -63,7 +65,8 @@ test.describe('series navigation', () => {
 
   test('en: the untranslated previous part links to the Hebrew post, marked lang=he', async ({ page }) => {
     await gotoReady(page, 'en/posts/rust-borrowing');
-    const nav = page.getByRole('navigation', { name: new RegExp(SERIES_TITLE.en) });
+    // The full nav at the end of the post (the top bar is a second, compact landmark).
+    const nav = page.locator('.entry__series').getByRole('navigation');
     await expect(nav.getByText(part('en', 2))).toBeVisible();
     const prev = nav.getByRole('link', { name: new RegExp(t('en', 'series.prev')) });
     await expect(prev).toHaveAttribute('href', /\/loom\/he\/posts\/rust-ownership$/);
@@ -115,4 +118,17 @@ test.describe('posts list paging', () => {
     await expect(pager.getByRole('link', { name: t('he', 'pager.page', { n: 2 }), exact: true })).toHaveAttribute('aria-current', 'page');
     expect((await page.request.get('he/posts/page/2')).status()).toBe(200);
   });
+});
+
+test('TOC links follow the post after in-app navigation to another post', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await gotoReady(page, 'en/posts/ai-agents');
+  await page.locator('.entry__eyebrow a[href*="/posts/"]').last().click();
+  await page.waitForURL((url) => !url.pathname.endsWith('/posts/ai-agents'));
+  const path = new URL(page.url()).pathname;
+  const hrefs = await page.locator('nb-toc a').evaluateAll((links) =>
+    links.map((a) => a.getAttribute('href')),
+  );
+  expect(hrefs.length).toBeGreaterThan(1);
+  expect(hrefs.every((href) => href?.startsWith(`${path}#`))).toBe(true);
 });

@@ -1,33 +1,21 @@
-<article class="entry-card" [class.entry-card--note]="entry().type === 'note'">
-  <ng-template #titleLink>
-    <a class="entry-card__link" [routerLink]="href()" [attr.hreflang]="foreignLang()">{{
-      entry().title
-    }}</a>
-  </ng-template>
-  @if (headingLevel() === 3) {
-    <h3 class="entry-card__title" [attr.lang]="foreignLang()" [attr.dir]="foreignDir()">
-      <ng-container [ngTemplateOutlet]="titleLink" />
-    </h3>
-  } @else {
-    <h2 class="entry-card__title" [attr.lang]="foreignLang()" [attr.dir]="foreignDir()">
-      <ng-container [ngTemplateOutlet]="titleLink" />
-    </h2>
+<mui-entry-card
+  role="article"
+  variant="row"
+  [heading]="entry().title"
+  [headingLevel]="headingLevel()"
+  [href]="externalHref()"
+  [summary]="entry().summary"
+  [hreflang]="foreignLang() ?? undefined"
+  [headingLang]="foreignLang() ?? undefined"
+  [headingDir]="foreignDir() ?? undefined"
+  (clicked)="open($event)"
+>
+  @if (entry().type !== 'post') {
+    <mui-badge slot="meta" class="entry-card__type" size="sm">{{ typeLabel() }}</mui-badge>
   }
-
-  @if (entry().summary; as summary) {
-    <p class="entry-card__summary" [attr.lang]="foreignLang()" [attr.dir]="foreignDir()">
-      {{ summary }}
-    </p>
+  <time slot="meta" [attr.datetime]="entry().date">{{ date() }}</time>
+  @if (foreignLang(); as lang) {
+    <nb-lang-badge slot="meta" [lang]="lang" />
   }
-
-  <div class="entry-card__meta">
-    @if (entry().type !== 'post') {
-      <mui-badge class="entry-card__type" size="sm">{{ typeLabel() }}</mui-badge>
-    }
-    <time [attr.datetime]="entry().date">{{ date() }}</time>
-    @if (foreignLang(); as lang) {
-      <nb-lang-badge [lang]="lang" />
-    }
-    <nb-tag-list class="entry-card__tags" [tags]="firstTag()" [labels]="tagLabels()" />
-  </div>
-</article>
+  <nb-tag-list slot="meta" class="entry-card__tags" [tags]="firstTag()" [labels]="tagLabels()" />
+</mui-entry-card>
