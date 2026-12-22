@@ -18,6 +18,17 @@ async function open(url: string, loader: ContentLoader = fixtureContentLoader) {
   return harness.routeNativeElement as HTMLElement;
 }
 
+// jsdom has no modal <dialog> API and mui-image-zoom calls it without a fallback: emulate it with `open`.
+beforeAll(() => {
+  const proto = HTMLDialogElement.prototype;
+  proto.showModal ??= function (this: HTMLDialogElement) {
+    this.setAttribute('open', '');
+  };
+  proto.close ??= function (this: HTMLDialogElement) {
+    this.removeAttribute('open');
+  };
+});
+
 describe('CertificatesPage', () => {
   it('shows each certificate with picture, issuer, date, tags and verify link (he)', async () => {
     const el = await open('/he/certificates');
@@ -25,9 +36,10 @@ describe('CertificatesPage', () => {
     expect(el.querySelector('.certificates__title')?.textContent?.trim()).toBe('Rust Fundamentals');
     const img = el.querySelector('img');
     expect(img?.getAttribute('src')).toBe('certificates/rust-fundamentals.png');
-    expect(img?.getAttribute('alt')).toBe('תעודה: Rust Fundamentals');
+    expect(el.querySelector('.certificates__image button')?.getAttribute('aria-label')).toBe(
+      'הגדלה: תעודה: Rust Fundamentals',
+    );
     expect(el.querySelector('.certificates__file')?.getAttribute('href')).toBe('certificates/rust-fundamentals.pdf');
-    expect(el.querySelector('button.certificates__image')?.getAttribute('aria-label')).toBe('הגדלה: Rust Fundamentals');
     expect(el.querySelector('.certificates__meta')?.textContent).toContain('Udemy');
     expect(el.querySelector('time')?.getAttribute('datetime')).toBe('2026-09-01');
     expect(el.querySelector('.tag-list a')?.getAttribute('href')).toBe('/he/tags/rust');
@@ -44,7 +56,9 @@ describe('CertificatesPage', () => {
         : fixtureContentLoader(path);
     const el = await open('/en/certificates', bare);
     expect(el.querySelector('.certificates__file')?.getAttribute('href')).toBe('certificates/x.png');
-    expect(el.querySelector('img')?.getAttribute('alt')).toBe('Certificate: X');
+    expect(el.querySelector('.certificates__image button')?.getAttribute('aria-label')).toBe(
+      'Enlarge: Certificate: X',
+    );
     expect(el.querySelector('.certificates__verify')).toBeNull();
     expect(el.querySelector('.tag-list')).toBeNull();
   });
@@ -59,14 +73,13 @@ describe('CertificatesPage', () => {
   it('clicking a picture opens the large view in a modal dialog; Close closes it (en)', async () => {
     const el = await open('/en/certificates');
     const dialog = el.querySelector('dialog')!;
-    // jsdom may lack the modal API: the library then falls back to the `open` attribute.
-    el.querySelector<HTMLButtonElement>('button.certificates__image')!.click();
+    el.querySelector<HTMLButtonElement>('.certificates__image button')!.click();
     await TestBed.inject(ApplicationRef).whenStable();
     expect(dialog.hasAttribute('open')).toBe(true);
-    expect(dialog.getAttribute('aria-label')).toBe('Rust Fundamentals');
+    expect(dialog.getAttribute('aria-label')).toBe('Certificate: Rust Fundamentals');
     expect(dialog.querySelector('img')?.getAttribute('src')).toBe('certificates/rust-fundamentals.png');
     expect(dialog.querySelector('a')?.getAttribute('href')).toBe('certificates/rust-fundamentals.pdf');
-    dialog.querySelector<HTMLButtonElement>('button[aria-label="Close"]')!.click();
+    dialog.querySelector<HTMLButtonElement>('button.close')!.click();
     await TestBed.inject(ApplicationRef).whenStable();
     expect(dialog.hasAttribute('open')).toBe(false);
   });

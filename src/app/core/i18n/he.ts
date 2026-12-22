@@ -63,7 +63,7 @@ export const he: Dict = {
   'search.popularTags': 'תגיות נפוצות',
   'search.truncated': 'מוצגות {shown} התוצאות הראשונות מתוך {total}. הוסיפו מילה או סננו לפי סוג או תגית כדי לצמצם.',
   'search.shortcut': 'טיפ: מכל עמוד אפשר ללחוץ Ctrl+K (או ⌘K ב-Mac) כדי לחפש.',
-  'certificates.enlarge': 'הגדלה: {title}',
+  'certificates.enlarge': 'הגדלה',
   'certificates.close': 'סגירה',
   'certificates.original': 'פתיחת הקובץ המקורי',
   'footer.about': 'בלוג אישי על מה שאני לומד בפיתוח: פוסטים קצרים בעברית ובאנגלית.',

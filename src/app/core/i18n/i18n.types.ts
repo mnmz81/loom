@@ -62,7 +62,7 @@ export interface Dict {
   'search.popularTags': string;
   'search.truncated': string;      // more matches than shown: {shown}, {total}
   'search.shortcut': string;       // hint: press Ctrl/⌘+K anywhere to search
-  'certificates.enlarge': string;  // {title} — button that opens the large view
+  'certificates.enlarge': string;  // prefix of the button that opens the large view (the library appends ": <alt>")
   'certificates.close': string;
   'certificates.original': string; // link to the original file in the large view
   'footer.about': string;

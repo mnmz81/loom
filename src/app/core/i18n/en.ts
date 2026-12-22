@@ -63,7 +63,7 @@ export const en: Dict = {
   'search.popularTags': 'Popular tags',
   'search.truncated': 'Showing the first {shown} of {total} results. Add a word, or filter by type or tag, to narrow it down.',
   'search.shortcut': 'Tip: press Ctrl+K (⌘K on Mac) on any page to search.',
-  'certificates.enlarge': 'Enlarge: {title}',
+  'certificates.enlarge': 'Enlarge',
   'certificates.close': 'Close',
   'certificates.original': 'Open the original file',
   'footer.about':

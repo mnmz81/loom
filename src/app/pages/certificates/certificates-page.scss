@@ -24,20 +24,17 @@
 
 .certificates__image {
   display: block;
-  inline-size: 100%;
-  aspect-ratio: 4 / 3;
-  padding: var(--nb-space-3);
-  border: 0;
   border-block-end: 1px solid var(--nb-color-border);
   background: var(--nb-color-surface);
-  cursor: zoom-in;
 
-  &:focus-visible {
-    outline-offset: -4px;
+  // The library's thumbnail button and image sit inside the component (no ::part without a shadow root).
+  ::ng-deep .trigger {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    padding: var(--nb-space-3);
   }
 
-  img {
-    display: block;
+  ::ng-deep .thumb {
     inline-size: 100%;
     block-size: 100%;
     object-fit: contain;
@@ -78,12 +75,6 @@
     min-block-size: var(--nb-touch-target);
     font-weight: 600;
   }
-}
-
-.certificates__large {
-  inline-size: 100%;
-  max-block-size: calc(100dvh - 14rem);
-  object-fit: contain;
 }
 
 .certificates__original {
