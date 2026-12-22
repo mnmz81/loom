@@ -1,7 +1,17 @@
-// Prose, code-block and copy-button styles are global (src/styles/_prose.scss, _shiki.scss):
-// the [innerHTML] content and the browser-added buttons are outside view encapsulation.
+// Prose and code-block styles come from the library (styles/prose.css); Shiki colors from src/styles/_shiki.scss.
 :host {
   display: block;
   // As a grid/flex item, never grow to the min-content width of a long code line (no horizontal page scroll).
   min-inline-size: 0;
+}
+
+.prose {
+  --mui-prose-measure: var(--nb-prose-max);
+  // Long-form reading size: 17px on phones, 18px from tablet up.
+  font-size: 1.0625rem;
+  line-height: calc(var(--nb-line-height) + 0.1);
+
+  @media (min-width: 40rem) {
+    font-size: 1.125rem;
+  }
 }
